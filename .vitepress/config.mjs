@@ -7,6 +7,7 @@ export default defineConfig({
     math:true
   },
   base: '/Space/',
+  srcExclude: ['Essay/**', 'essaytime.md'],
   title: "YonderL(LiuYang)",
   description: "A VitePress Site",
   themeConfig: {
@@ -25,11 +26,7 @@ export default defineConfig({
         { text: 'Publication', link: '/Publication/Publication' },
         { text: 'Project', link: '/Publication/Project' }
       ]},
-      { text: 'Essay', items: [
-        { text: '2023', link: '/Essay/2023/11-24' },
-        { text: '2024', link: '/Essay/2024/6-23' },
-        { text: '2025', link: '/Essay/2025/Going' },
-      ]}
+      { text: '具身 RSI', link: '/embodied-rsi' }
     ],
 
     // sidebar: [
@@ -52,7 +49,6 @@ export default defineConfig({
       '/blogs/ROS': set_sidebar('/blogs/ROS/'),
       '/blogs/C++': set_sidebar('/blogs/C++/'),
       '/Publication/': set_sidebar('/Publication/'),
-      '/Essay/': set_sidebar('/Essay/'),
     },
     lastUpdatedText: 'Last Updated',
 
