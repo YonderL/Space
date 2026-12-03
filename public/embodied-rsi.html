@@ -1,0 +1,1941 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="RoboTwin 2.0 C2R、VLABench 与具身递归自改进的评测记录。">
+  <title>具身机器人排行榜与 RSI 泛化实验 | 刘洋</title>
+  <link rel="stylesheet" href="./research-assets/embodied-rsi/page.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">跳到正文</a>
+  <header class="site-header">
+    <div class="page-width site-bar">
+      <a class="site-name" href="./" aria-label="刘洋的主页">刘洋</a>
+      <nav class="site-links" aria-label="个人站导航">
+        <a href="./">Home</a>
+        <a href="./AboutMe.html">About me</a>
+        <a href="./blogsel.html">Blogs</a>
+        <a href="./embodied-rsi.html" aria-current="page">具身 RSI</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" tabindex="-1">
+    <div class="page-width hero">
+      <h1 id="具身机器人排行榜与-rsi-泛化实验">具身机器人排行榜与 RSI 泛化实验</h1>
+      <p>这里汇总 RoboDojo Sim 方法在 <strong>RoboTwin 2.0 Clean→Random</strong> 和 <strong>VLABench</strong> 上公开报告的表现，以及机器人 <strong>递归自改进（RSI）</strong> 的泛化实验。策略榜复核至 2026-11-27，Agent 榜至 2026-11-30，RSI 文献整理至 2026-12-03。</p>
+      <div class="downloads">
+          <a href="./research-assets/embodied-rsi/robodojo-cross-benchmark.pdf">跨基准排行榜 PDF</a>
+          <a href="./research-assets/embodied-rsi/robotwin-vlabench-agent-leaderboards.pdf">Agent 专榜 PDF</a>
+          <a href="./research-assets/embodied-rsi/embodied-rsi-generalization.pdf">RSI 泛化统计 PDF</a>
+      </div>
+    </div>
+
+    <nav class="chapter-nav" aria-label="本页章节">
+      <div class="page-width chapter-links">
+        <a href="#robotwin-2-0-c2r-策略榜">RoboTwin C2R</a>
+        <a href="#vlabench-策略榜">VLABench</a>
+        <a href="#agent-专榜">Agent 专榜</a>
+        <a href="#rsi-泛化统计">RSI 泛化统计</a>
+        <a href="#实验设计">实验设计</a>
+      </div>
+    </nav>
+
+    <div class="page-width">
+      <section class="chapter" aria-labelledby="robotwin-2-0-c2r-策略榜">
+        <h2 id="robotwin-2-0-c2r-策略榜">RoboTwin 2.0 C2R 策略榜</h2>
+        <p>在 clean 场景训练，随后在全部 50 项任务的随机场景上评测。名次按 C2R 成功率排序，各方法的示范数、输入和评测回合以来源为准。方法标签沿用 RoboDojo 的公示类型，并补充论文中的几何机制。参数量标为主干或组件时，数值只覆盖该部分。</p>
+        <p><a href="https://robodojo-benchmark.com/leaderboard?bench=sim" target="_blank" rel="noreferrer">RoboDojo Sim 官方榜</a> · <a href="https://robotwin-platform.github.io/leaderboard.html" target="_blank" rel="noreferrer">RoboTwin 官方榜</a> · <a href="./research-assets/embodied-rsi/robodojo-cross-benchmark.csv">下载完整跨基准 CSV</a></p>
+        <div class="table-scroll c2r" role="group" tabindex="0" aria-label="数据表，可横向滚动">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col" class="value">排名</th>
+                <th scope="col">方法</th>
+                <th scope="col" class="method-type">方法类型</th>
+                <th scope="col">参数量（口径）</th>
+                <th scope="col" class="score">C2R %</th>
+                <th scope="col" class="score">C2C %</th>
+                <th scope="col">来源范围</th>
+                <th scope="col">设置</th>
+                <th scope="col">依据</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="value">1</td>
+                <th scope="row">Motubrain 2.0</th>
+                <td><span class="type-badge geometry">WAM · 3D 条件</span></td>
+                <td>20B</td>
+                <td class="score"><strong>83.16</strong></td>
+                <td class="score">91.42</td>
+                <td>RoboDojo Sim 主榜</td>
+                <td>四步 DMD；作者报告视觉输入仅为多视角 RGB，11 月 26 日榜单标记深度</td>
+                <td><a href="https://www.motubrain.cn/assets/motubrain-2-tech-report.pdf" target="_blank" rel="noreferrer">作者 §8.2 表 14</a> · <a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" target="_blank" rel="noreferrer">榜单</a></td>
+              </tr>
+              <tr>
+                <td class="value">2</td>
+                <th scope="row">GE-Act 2.0</th>
+                <td><span class="type-badge wam">WAM †</span></td>
+                <td>5.79B（三模块合计，不含 CoAE）</td>
+                <td class="score"><strong>81.48</strong></td>
+                <td class="score">88.54</td>
+                <td>论文方法／榜单登记名见注¹</td>
+                <td>作者·每任务 50 条 clean 示范，100 回合/条件</td>
+                <td><a href="https://arxiv.org/html/2609.05588v3#A1.T3" target="_blank" rel="noreferrer">论文表 3</a> · <a href="https://arxiv.org/html/2609.05588v3#A2.T6" target="_blank" rel="noreferrer">规模</a> · <a href="https://robotwin-platform.github.io/leaderboard.html" target="_blank" rel="noreferrer">榜单</a></td>
+              </tr>
+              <tr>
+                <td class="value">3</td>
+                <th scope="row">Awomo-0.5</th>
+                <td><span class="type-badge wam">WAM</span></td>
+                <td>4B 图像主干＋4B VLM</td>
+                <td class="score"><strong>76.00</strong></td>
+                <td class="score">86.80</td>
+                <td>RoboDojo Sim 主榜</td>
+                <td>作者·0.5I</td>
+                <td><a href="https://awomo-westlakedi.github.io/Awomo-0.5-page/assets/awomo-0.5-report.pdf" target="_blank" rel="noreferrer">来源</a></td>
+              </tr>
+              <tr>
+                <td class="value">4</td>
+                <th scope="row">PrismWAM*</th>
+                <td><span class="type-badge geometry">深度序列 WAM †</span></td>
+                <td>15B</td>
+                <td class="score"><strong>75.50</strong></td>
+                <td class="score">91.84</td>
+                <td>扩展几何方法</td>
+                <td>官方·多任务 深度</td>
+                <td><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" target="_blank" rel="noreferrer">来源</a> · <a href="https://arxiv.org/html/2610.26564" target="_blank" rel="noreferrer">规模</a></td>
+              </tr>
+              <tr>
+                <td class="value">5</td>
+                <th scope="row">SANA-Robot</th>
+                <td><span class="type-badge wam">WAM</span></td>
+                <td>4.5B</td>
+                <td class="score"><strong>73.30</strong></td>
+                <td class="score">91.80</td>
+                <td>RoboDojo Sim 主榜</td>
+                <td>作者·AR</td>
+                <td><a href="https://arxiv.org/html/2611.28943" target="_blank" rel="noreferrer">来源</a> · <a href="https://nvlabs.github.io/Sana/Robot/" target="_blank" rel="noreferrer">规模</a></td>
+              </tr>
+              <tr>
+                <td class="value">6</td>
+                <th scope="row">MWA-Phoenix</th>
+                <td><span class="type-badge geometry">WAM · 几何潜变量</span></td>
+                <td>7.103B（含视觉编码器）</td>
+                <td class="score"><strong>72.42</strong></td>
+                <td class="score">86.54</td>
+                <td>扩展几何方法</td>
+                <td>官方·多任务 无需观测深度</td>
+                <td><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" target="_blank" rel="noreferrer">来源</a> · <a href="https://arxiv.org/html/2611.24938" target="_blank" rel="noreferrer">规模</a></td>
+              </tr>
+              <tr>
+                <td class="value">7</td>
+                <th scope="row">EWAM</th>
+                <td><span class="type-badge wam">WAM</span></td>
+                <td>5.00B 视频＋2.44B VLM，另有动作专家</td>
+                <td class="score"><strong>72.08</strong></td>
+                <td class="score">82.16</td>
+                <td>RoboDojo Sim 主榜</td>
+                <td>官方·多任务 无需观测深度</td>
+                <td><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" target="_blank" rel="noreferrer">来源</a> · <a href="https://github.com/Wanghao00pro/EWAM" target="_blank" rel="noreferrer">规模</a></td>
+              </tr>
+              <tr>
+                <td class="value">8</td>
+                <th scope="row">InternW0-Δ</th>
+                <td><span class="type-badge geometry">WAM · 4D 蒸馏</span></td>
+                <td>5B 视频＋2B VLM，另有 ActionDiT</td>
+                <td class="score"><strong>71.90</strong></td>
+                <td class="score">90.00</td>
+                <td>RoboDojo Sim 主榜</td>
+                <td>作者·每任务15回合</td>
+                <td><a href="https://arxiv.org/html/2609.31394" target="_blank" rel="noreferrer">来源</a></td>
+              </tr>
+              <tr>
+                <td class="value">9</td>
+                <th scope="row">Foresight Forcing</th>
+                <td><span class="type-badge geometry">几何潜变量 WAM †</span></td>
+                <td>4B 图像主干</td>
+                <td class="score"><strong>67.06</strong></td>
+                <td class="score">87.84</td>
+                <td>扩展几何方法</td>
+                <td>作者·表4</td>
+                <td><a href="https://arxiv.org/pdf/2611.30963" target="_blank" rel="noreferrer">来源</a></td>
+              </tr>
+              <tr>
+                <td class="value">10</td>
+                <th scope="row">PrismWAM</th>
+                <td><span class="type-badge geometry">深度序列 WAM †</span></td>
+                <td>约 6B</td>
+                <td class="score"><strong>53.16</strong></td>
+                <td class="score">87.98</td>
+                <td>扩展几何方法</td>
+                <td>官方·多任务 深度</td>
+                <td><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" target="_blank" rel="noreferrer">来源</a> · <a href="https://arxiv.org/html/2610.26564" target="_blank" rel="noreferrer">规模</a></td>
+              </tr>
+              <tr>
+                <td class="value">11</td>
+                <th scope="row">E0.5</th>
+                <td><span class="type-badge geometry">3D 原生 WAM †</span></td>
+                <td>2.32B</td>
+                <td class="score"><strong>50.09</strong></td>
+                <td class="score">89.90</td>
+                <td>扩展几何方法</td>
+                <td>作者·3D预测</td>
+                <td><a href="https://www.x-era.ai/e05/index.html" target="_blank" rel="noreferrer">来源</a></td>
+              </tr>
+              <tr>
+                <td class="value">12</td>
+                <th scope="row">OpenWAM-α</th>
+                <td><span class="type-badge wam">WAM</span></td>
+                <td>约 6B（视频＋动作网络）</td>
+                <td class="score"><strong>48.70</strong></td>
+                <td class="score">89.40</td>
+                <td>RoboDojo Sim 主榜</td>
+                <td>作者·Clean2Random checkpoint</td>
+                <td><a href="https://github.com/OpenWAM-Official/OpenWAM/blob/main/benchmarks/robotwin/README.md" target="_blank" rel="noreferrer">来源</a> · <a href="https://arxiv.org/html/2611.02474v1" target="_blank" rel="noreferrer">规模</a></td>
+              </tr>
+              <tr>
+                <td class="value">13</td>
+                <th scope="row">GAM</th>
+                <td><span class="type-badge geometry">3D 动作策略 †</span></td>
+                <td>总量未核实</td>
+                <td class="score"><strong>47.62</strong></td>
+                <td class="score">62.96</td>
+                <td>扩展几何方法</td>
+                <td>作者·单任务·邻近3D策略</td>
+                <td><a href="https://arxiv.org/html/2609.23863" target="_blank" rel="noreferrer">来源</a> · <a href="https://github.com/GehaoZhang6/Grounded-Action-Model" target="_blank" rel="noreferrer">规模</a></td>
+              </tr>
+              <tr>
+                <td class="value">14</td>
+                <th scope="row">Pi-05</th>
+                <td><span class="type-badge vla">VLA</span></td>
+                <td>约 3.6B（基础权重）</td>
+                <td class="score"><strong>46.00</strong></td>
+                <td class="score">70.66</td>
+                <td>RoboDojo Sim 主榜</td>
+                <td>官方·多任务 无需观测深度</td>
+                <td><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" target="_blank" rel="noreferrer">来源</a> · <a href="https://huggingface.co/api/models/lerobot/pi05_base" target="_blank" rel="noreferrer">规模</a></td>
+              </tr>
+              <tr>
+                <td class="value">15</td>
+                <th scope="row">4D-WAM</th>
+                <td><span class="type-badge geometry">WAM · 4D 监督 †</span></td>
+                <td>约 5B（推理 DiT）</td>
+                <td class="score"><strong>41.80</strong></td>
+                <td class="score">81.50</td>
+                <td>扩展几何方法</td>
+                <td>官方·多任务 无需观测深度</td>
+                <td><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" target="_blank" rel="noreferrer">来源</a> · <a href="https://arxiv.org/html/2608.08023" target="_blank" rel="noreferrer">规模</a> · <a href="https://huggingface.co/docs/lerobot/main/lingbot_va" target="_blank" rel="noreferrer">配置</a></td>
+              </tr>
+              <tr>
+                <td class="value">16</td>
+                <th scope="row">VLAct</th>
+                <td><span class="type-badge vla">VLA</span></td>
+                <td>4B VLM 主干</td>
+                <td class="score"><strong>41.50</strong></td>
+                <td class="score">80.50</td>
+                <td>RoboDojo Sim 主榜</td>
+                <td>作者·OFT</td>
+                <td><a href="https://arxiv.org/html/2608.27550v1" target="_blank" rel="noreferrer">来源</a></td>
+              </tr>
+              <tr>
+                <td class="value">17</td>
+                <th scope="row">OLA-Geo</th>
+                <td><span class="type-badge neutral">结构待核实 †</span></td>
+                <td>总量未核实</td>
+                <td class="score"><strong>33.64</strong></td>
+                <td class="score">82.96</td>
+                <td>扩展几何方法</td>
+                <td>官方·多任务 无需观测深度</td>
+                <td><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" target="_blank" rel="noreferrer">来源</a> · <a href="https://robotwin-platform.github.io/leaderboard" target="_blank" rel="noreferrer">规模</a></td>
+              </tr>
+              <tr>
+                <td class="value">18</td>
+                <th scope="row">ABot-M0</th>
+                <td><span class="type-badge geometry">VLA · 可选几何</span></td>
+                <td>4B VLM＋0.16B 动作专家</td>
+                <td class="score"><strong>30.36</strong></td>
+                <td class="score">57.40</td>
+                <td>RoboDojo Sim 主榜</td>
+                <td>官方·多任务 无需观测深度</td>
+                <td><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" target="_blank" rel="noreferrer">来源</a> · <a href="https://arxiv.org/html/2602.11236" target="_blank" rel="noreferrer">规模</a></td>
+              </tr>
+              <tr>
+                <td class="value">19</td>
+                <th scope="row">MVG-WAM</th>
+                <td><span class="type-badge geometry">3D 条件 WAM †</span></td>
+                <td>总量未核实</td>
+                <td class="score"><strong>29.20</strong></td>
+                <td class="score">72.60</td>
+                <td>扩展几何方法</td>
+                <td>作者·表III</td>
+                <td><a href="https://arxiv.org/html/2609.37793" target="_blank" rel="noreferrer">来源</a></td>
+              </tr>
+              <tr>
+                <td class="value">20</td>
+                <th scope="row">Spatial Forcing</th>
+                <td><span class="type-badge geometry">VLA · 3D 监督</span></td>
+                <td>π₀.₅ 基础模型约 3.6B</td>
+                <td class="score"><strong>26.74</strong></td>
+                <td class="score">77.18</td>
+                <td>RoboDojo Sim 主榜</td>
+                <td>官方·多任务 无需观测深度</td>
+                <td><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" target="_blank" rel="noreferrer">来源</a> · <a href="https://github.com/XPolicyLab/XPolicyLab/blob/main/policy/Spatial_Forcing/deploy.yml" target="_blank" rel="noreferrer">规模</a> · <a href="https://huggingface.co/api/models/lerobot/pi05_base" target="_blank" rel="noreferrer">配置</a></td>
+              </tr>
+              <tr>
+                <td class="value">21</td>
+                <th scope="row">X-WAM</th>
+                <td><span class="type-badge geometry">WAM · 4D RGB-D</span></td>
+                <td>5B 视频主干</td>
+                <td class="score"><strong>25.84</strong></td>
+                <td class="score">69.98</td>
+                <td>RoboDojo Sim 主榜</td>
+                <td>官方·多任务 无需观测深度</td>
+                <td><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" target="_blank" rel="noreferrer">来源</a> · <a href="https://arxiv.org/html/2604.26694v1" target="_blank" rel="noreferrer">规模</a></td>
+              </tr>
+              <tr>
+                <td class="value">22</td>
+                <th scope="row">X-VLA</th>
+                <td><span class="type-badge vla">VLA</span></td>
+                <td>0.9B</td>
+                <td class="score"><strong>20.95</strong></td>
+                <td class="score">67.96</td>
+                <td>RoboDojo Sim 主榜</td>
+                <td>官方·多任务 无需观测深度</td>
+                <td><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" target="_blank" rel="noreferrer">来源</a> · <a href="https://arxiv.org/html/2510.10274v1" target="_blank" rel="noreferrer">规模</a></td>
+              </tr>
+              <tr>
+                <td class="value">23</td>
+                <th scope="row">GROOT-N1.7</th>
+                <td><span class="type-badge vla">VLA</span></td>
+                <td>3B</td>
+                <td class="score"><strong>20.70</strong></td>
+                <td class="score">43.60</td>
+                <td>RoboDojo Sim 主榜</td>
+                <td>论文基线</td>
+                <td><a href="https://arxiv.org/html/2606.17846v1" target="_blank" rel="noreferrer">来源</a> · <a href="https://huggingface.co/nvidia/GR00T-N1.7-3B" target="_blank" rel="noreferrer">规模</a></td>
+              </tr>
+              <tr>
+                <td class="value">24</td>
+                <th scope="row">Xiaomi-Robotics-0</th>
+                <td><span class="type-badge vla">VLA</span></td>
+                <td>4.7B</td>
+                <td class="score"><strong>18.22</strong></td>
+                <td class="score">62.86</td>
+                <td>RoboDojo Sim 主榜</td>
+                <td>官方·多任务 无需观测深度</td>
+                <td><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" target="_blank" rel="noreferrer">来源</a> · <a href="https://robotics.xiaomi.com/xiaomi-robotics-0.html" target="_blank" rel="noreferrer">规模</a></td>
+              </tr>
+              <tr>
+                <td class="value">25</td>
+                <th scope="row">Pi-0</th>
+                <td><span class="type-badge vla">VLA</span></td>
+                <td>约 3.3B</td>
+                <td class="score"><strong>16.34</strong></td>
+                <td class="score">46.42</td>
+                <td>RoboDojo Sim 主榜</td>
+                <td>官方·单任务 无需观测深度</td>
+                <td><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" target="_blank" rel="noreferrer">来源</a> · <a href="https://www.physicalintelligence.company/download/pi0.pdf" target="_blank" rel="noreferrer">规模</a></td>
+              </tr>
+              <tr>
+                <td class="value">26</td>
+                <th scope="row">EventVLA</th>
+                <td><span class="type-badge vla">VLA</span></td>
+                <td>4B VLM 主干</td>
+                <td class="score"><strong>15.74</strong></td>
+                <td class="score">65.58</td>
+                <td>RoboDojo Sim 主榜</td>
+                <td>官方·多任务 无需观测深度</td>
+                <td><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" target="_blank" rel="noreferrer">来源</a> · <a href="https://arxiv.org/html/2606.20092v1" target="_blank" rel="noreferrer">规模</a></td>
+              </tr>
+              <tr>
+                <td class="value">27</td>
+                <th scope="row">ViewDreamer WAM</th>
+                <td><span class="type-badge wam">WAM · 跨视角监督 †</span></td>
+                <td>5B 视频主干＋86.8M 跨视角模块</td>
+                <td class="score"><strong>14.80</strong></td>
+                <td class="score">83.80</td>
+                <td>扩展几何方法</td>
+                <td>作者·表4</td>
+                <td><a href="https://arxiv.org/html/2611.26981v1" target="_blank" rel="noreferrer">来源</a></td>
+              </tr>
+              <tr>
+                <td class="value">28</td>
+                <th scope="row">RDT</th>
+                <td><span class="type-badge vla">VLA</span></td>
+                <td>1.2B 动作模型</td>
+                <td class="score"><strong>13.72</strong></td>
+                <td class="score">34.50</td>
+                <td>RoboDojo Sim 主榜</td>
+                <td>官方·单任务 无需观测深度</td>
+                <td><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" target="_blank" rel="noreferrer">来源</a> · <a href="https://arxiv.org/html/2410.07864" target="_blank" rel="noreferrer">规模</a></td>
+              </tr>
+              <tr>
+                <td class="value">29</td>
+                <th scope="row">GalaxeaVLA（官网未细分版本）</th>
+                <td><span class="type-badge vla">VLA †</span></td>
+                <td>3B 级（默认基座）</td>
+                <td class="score"><strong>12.72</strong></td>
+                <td class="score">62.72</td>
+                <td>系列映射</td>
+                <td>官方·多任务 无需观测深度</td>
+                <td><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" target="_blank" rel="noreferrer">来源</a> · <a href="https://github.com/XPolicyLab/XPolicyLab/blob/main/policy/GalaxeaVLA/README.md" target="_blank" rel="noreferrer">规模</a></td>
+              </tr>
+              <tr>
+                <td class="value">30</td>
+                <th scope="row">AHA-WAM</th>
+                <td><span class="type-badge wam">WAM</span></td>
+                <td>7.23B</td>
+                <td class="score"><strong>3.20</strong></td>
+                <td class="score">64.32</td>
+                <td>RoboDojo Sim 主榜</td>
+                <td>官方·多任务 无需观测深度</td>
+                <td><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" target="_blank" rel="noreferrer">来源</a> · <a href="https://serene-sivy.github.io/aha-wam/static/aha-wam.pdf" target="_blank" rel="noreferrer">规模</a></td>
+              </tr>
+              <tr>
+                <td class="value">31</td>
+                <th scope="row">StarVLA</th>
+                <td><span class="type-badge vla">VLA</span></td>
+                <td>3B（C2R 第三方标注）</td>
+                <td class="score"><strong>3.16</strong></td>
+                <td class="score">46.52</td>
+                <td>RoboDojo Sim 主榜</td>
+                <td>官方·多任务 无需观测深度</td>
+                <td><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" target="_blank" rel="noreferrer">来源</a> · <a href="https://www.lmms-lab.com/posts/neo_vla/" target="_blank" rel="noreferrer">规模</a> · <a href="https://arxiv.org/html/2604.21924v1" target="_blank" rel="noreferrer">配置</a></td>
+              </tr>
+              <tr>
+                <td class="value">32</td>
+                <th scope="row">Fast-WAM</th>
+                <td><span class="type-badge wam">WAM</span></td>
+                <td>6B 视频＋动作网络</td>
+                <td class="score"><strong>1.92</strong></td>
+                <td class="score">77.76</td>
+                <td>RoboDojo Sim 主榜</td>
+                <td>官方·多任务 无需观测深度</td>
+                <td><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" target="_blank" rel="noreferrer">来源</a> · <a href="https://arxiv.org/html/2603.16666v1" target="_blank" rel="noreferrer">规模</a> · <a href="https://arxiv.org/html/2611.08156v1" target="_blank" rel="noreferrer">配置</a></td>
+              </tr>
+              <tr>
+                <td class="value">33</td>
+                <th scope="row">ACT (Single Task)</th>
+                <td><span class="type-badge neutral">IL</span></td>
+                <td>约 80M（原版参考）</td>
+                <td class="score"><strong>1.74</strong></td>
+                <td class="score">29.74</td>
+                <td>RoboDojo Sim 主榜</td>
+                <td>官方·单任务 无需观测深度</td>
+                <td><a href="https://robotwin-platform.github.io/data/robotwin_leaderboard.json" target="_blank" rel="noreferrer">来源</a> · <a href="https://arxiv.org/pdf/2304.13705" target="_blank" rel="noreferrer">规模</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>成绩归属。</strong> Motubrain 2.0 的 C2R <strong>83.16%</strong> 与 VLABench <strong>67.08%</strong> 来自 <strong>20B WAM (DMD)</strong>。GE-Act 2.0 论文报告 C2R <strong>81.48%</strong>，RoboTwin 榜单用 GO-3 Nano Preview 登记同一组数值。这里按实际评测的策略归属。 <a href="https://www.motubrain.cn/assets/motubrain-2-tech-report.pdf" target="_blank" rel="noreferrer">Motubrain 表 14、20</a> · <a href="https://arxiv.org/html/2609.05588v3#A1.T3" target="_blank" rel="noreferrer">GE-Act 2.0 表 3</a> · <a href="https://github.com/XPolicyLab/XPolicyLab/blob/main/policy/GO_3_Nano_preview/README.md" target="_blank" rel="noreferrer">提交适配器</a></p>
+        <details>
+          <summary>RoboDojo Sim 快照 · 方法类型索引（75 项）</summary>
+        <div class="table-scroll summary-table" role="group" tabindex="0" aria-label="数据表，可横向滚动">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col" class="value">RoboDojo 名次</th>
+                <th scope="col">方法</th>
+                <th scope="col" class="method-type">类型</th>
+                <th scope="col">参数量</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="value">1</td>
+                <th scope="row">WALL-OSS-1.0-lite</th>
+                <td><span class="type-badge vla">VLA</span></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td class="value">2</td>
+                <th scope="row">Motubrain 2.0</th>
+                <td><span class="type-badge wam">WAM</span></td>
+                <td>20B</td>
+              </tr>
+              <tr>
+                <td class="value">3</td>
+                <th scope="row">VPP2</th>
+                <td><span class="type-badge wam">WAM</span></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td class="value">4</td>
+                <th scope="row">Bagel-Robotics-1</th>
+                <td><span class="type-badge wam">WAM</span></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td class="value">5</td>
+                <th scope="row">Era0-Preview</th>
+                <td><span class="type-badge vla">VLA</span></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td class="value">6</td>
+                <th scope="row">Awomo-0.5</th>
+                <td><span class="type-badge wam">WAM</span></td>
+                <td>4B 图像主干＋4B VLM</td>
+              </tr>
+              <tr>
+                <td class="value">7</td>
+                <th scope="row">SANA-Robot</th>
+                <td><span class="type-badge wam">WAM</span></td>
+                <td>4.5B</td>
+              </tr>
+              <tr>
+                <td class="value">8</td>
+                <th scope="row">Simate-beta</th>
+                <td><span class="type-badge vla">VLA</span></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td class="value">9</td>
+                <th scope="row">Rex-M1 Preview</th>
+                <td><span class="type-badge vla">VLA</span></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td class="value">10</td>
+                <th scope="row">HWM-0 Preview</th>
+                <td><span class="type-badge wam">VLM + WAM</span></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td class="value">11</td>
+                <th scope="row">VPP2-Preview</th>
+                <td><span class="type-badge wam">WAM</span></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td class="value">12</td>
+                <th scope="row">InternW0-Δ</th>
+                <td><span class="type-badge wam">WAM</span></td>
+                <td>5B 视频＋2B VLM，另有 ActionDiT</td>
+              </tr>
+              <tr>
+                <td class="value">13</td>
+                <th scope="row">Liber-0 Preview</th>
+                <td><span class="type-badge wam">VLM + WAM</span></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td class="value">14</td>
+                <th scope="row">Liber-0 Lite</th>
+                <td><span class="type-badge wam">WAM</span></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td class="value">15</td>
+                <th scope="row">DM0.5</th>
+                <td><span class="type-badge vla">VLA</span></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td class="value">16</td>
+                <th scope="row">Meituan-Robotics-0</th>
+                <td><span class="type-badge vla">VLA</span></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td class="value">17</td>
+                <th scope="row">ME-Brain-1.0</th>
+                <td><span class="type-badge wam">VLA + WAM</span></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td class="value">18</td>
+                <th scope="row">GalaxeaVLA (G0.5)</th>
+                <td><span class="type-badge vla">VLA</span></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td class="value">19</td>
+                <th scope="row">Xiaomi-Robotics-1</th>
+                <td><span class="type-badge vla">VLA</span></td>
+                <td>5.1B</td>
+              </tr>
+              <tr>
+                <td class="value">20</td>
+                <th scope="row">MachEmbodied-U0</th>
+                <td><span class="type-badge wam">WAM</span></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td class="value">21</td>
+                <th scope="row">OpenWAM-α</th>
+                <td><span class="type-badge wam">WAM</span></td>
+                <td>约 6B（视频＋动作网络）</td>
+              </tr>
+              <tr>
+                <td class="value">22</td>
+                <th scope="row">EWAM</th>
+                <td><span class="type-badge wam">WAM</span></td>
+                <td>5.00B 视频＋2.44B VLM，另有动作专家</td>
+              </tr>
+              <tr>
+                <td class="value">23</td>
+                <th scope="row">HWM-CogWAM</th>
+                <td><span class="type-badge wam">WAM</span></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td class="value">24</td>
+                <th scope="row">Hy-Embodied-0.5-VLA</th>
+                <td><span class="type-badge vla">VLA</span></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td class="value">25</td>
+                <th scope="row">KinRT</th>
+                <td><span class="type-badge vla">VLA</span></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td class="value">26</td>
+                <th scope="row">SimpleMemVLA</th>
+                <td><span class="type-badge vla">VLA</span></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td class="value">27</td>
+                <th scope="row">Spatial Forcing</th>
+                <td><span class="type-badge vla">VLA</span></td>
+                <td>π₀.₅ 基础模型约 3.6B</td>
+              </tr>
+              <tr>
+                <td class="value">28</td>
+                <th scope="row">Pi-05</th>
+                <td><span class="type-badge vla">VLA</span></td>
+                <td>约 3.6B（基础权重）</td>
+              </tr>
+              <tr>
+                <td class="value">29</td>
+                <th scope="row">InternVLA-A1.5</th>
+                <td><span class="type-badge vla">VLA</span></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td class="value">30</td>
+                <th scope="row">StarVLA-PI_v3</th>
+                <td><span class="type-badge vla">VLA</span></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td class="value">31</td>
+                <th scope="row">VLAct</th>
+                <td><span class="type-badge vla">VLA</span></td>
+                <td>4B VLM 主干</td>
+              </tr>
+              <tr>
+                <td class="value">32</td>
+                <th scope="row">X-VLA</th>
+                <td><span class="type-badge vla">VLA</span></td>
+                <td>0.9B</td>
+              </tr>
+              <tr>
+                <td class="value">33</td>
+                <th scope="row">MolmoAct2</th>
+                <td><span class="type-badge vla">VLA</span></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td class="value">34</td>
+                <th scope="row">StarVLA-GR00T</th>
+                <td><span class="type-badge vla">VLA</span></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td class="value">35</td>
+                <th scope="row">StarVLA-OFT</th>
+                <td><span class="type-badge vla">VLA</span></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td class="value">36</td>
+                <th scope="row">X-WAM</th>
+                <td><span class="type-badge wam">WAM</span></td>
+                <td>5B 视频主干</td>
+              </tr>
+              <tr>
+                <td class="value">37</td>
+                <th scope="row">Xiaomi-Robotics-0</th>
+                <td><span class="type-badge vla">VLA</span></td>
+                <td>4.7B</td>
+              </tr>
+              <tr>
+                <td class="value">38</td>
+                <th scope="row">StarVLA</th>
+                <td><span class="type-badge vla">VLA</span></td>
+                <td>3B（C2R 第三方标注）</td>
+              </tr>
+              <tr>
+                <td class="value">39</td>
+                <th scope="row">GigaWorld-Policy-0</th>
+                <td><span class="type-badge wam">WAM</span></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td class="value">40</td>
+                <th scope="row">GalaxeaVLA (G0)</th>
+                <td><span class="type-badge vla">VLA</span></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td class="value">41</td>
+                <th scope="row">LingBot-VLA</th>
+                <td><span class="type-badge vla">VLA</span></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td class="value">42</td>
+                <th scope="row">EventVLA</th>
+                <td><span class="type-badge vla">VLA</span></td>
+                <td>4B VLM 主干</td>
+              </tr>
+              <tr>
+                <td class="value">43</td>
+                <th scope="row">AHA-WAM</th>
+                <td><span class="type-badge wam">WAM</span></td>
+                <td>7.23B</td>
+              </tr>
+              <tr>
+                <td class="value">44</td>
+                <th scope="row">ABot-M0</th>
+                <td><span class="type-badge vla">VLA</span></td>
+                <td>4B VLM＋0.16B 动作专家</td>
+              </tr>
+              <tr>
+                <td class="value">45</td>
+                <th scope="row">Fast-WAM</th>
+                <td><span class="type-badge wam">WAM</span></td>
+                <td>6B 视频＋动作网络</td>
+              </tr>
+              <tr>
+                <td class="value">46</td>
+                <th scope="row">Pi-0</th>
+                <td><span class="type-badge vla">VLA</span></td>
+                <td>约 3.3B</td>
+              </tr>
+              <tr>
+                <td class="value">47</td>
+                <th scope="row">GROOT-N1.7</th>
+                <td><span class="type-badge vla">VLA</span></td>
+                <td>3B</td>
+              </tr>
+              <tr>
+                <td class="value">48</td>
+                <th scope="row">InternVLA-A1</th>
+                <td><span class="type-badge vla">VLA</span></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td class="value">49</td>
+                <th scope="row">SmolVLA (Single Task)</th>
+                <td><span class="type-badge vla">VLA</span></td>
+                <td>0.45B</td>
+              </tr>
+              <tr>
+                <td class="value">50</td>
+                <th scope="row">LDA-1B</th>
+                <td><span class="type-badge wam">WAM</span></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td class="value">51</td>
+                <th scope="row">ACT (Single Task)</th>
+                <td><span class="type-badge neutral">IL</span></td>
+                <td>约 80M（原版参考）</td>
+              </tr>
+              <tr>
+                <td class="value">52</td>
+                <th scope="row">GO-1</th>
+                <td><span class="type-badge vla">VLA</span></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td class="value">53</td>
+                <th scope="row">H-RDT</th>
+                <td><span class="type-badge vla">VLA</span></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td class="value">54</td>
+                <th scope="row">RDT</th>
+                <td><span class="type-badge vla">VLA</span></td>
+                <td>1.2B 动作模型</td>
+              </tr>
+              <tr>
+                <td class="value">55</td>
+                <th scope="row">DM0</th>
+                <td><span class="type-badge vla">VLA</span></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td class="value">56</td>
+                <th scope="row">Dexora-1B</th>
+                <td><span class="type-badge vla">VLA</span></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td class="value">57</td>
+                <th scope="row">A1</th>
+                <td><span class="type-badge vla">VLA</span></td>
+                <td>7B VLM 主干</td>
+              </tr>
+              <tr>
+                <td class="value">58</td>
+                <th scope="row">Spirit v1.5</th>
+                <td><span class="type-badge vla">VLA</span></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td class="value">59</td>
+                <th scope="row">TinyVLA</th>
+                <td><span class="type-badge vla">VLA</span></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td class="value">60</td>
+                <th scope="row">OpenVLA-OFT</th>
+                <td><span class="type-badge vla">VLA</span></td>
+                <td>7B 级</td>
+              </tr>
+              <tr>
+                <td class="value">—</td>
+                <th scope="row">WorldScape-R²SI</th>
+                <td><span class="type-badge agent">Agent + WAM</span></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td class="value">—</td>
+                <th scope="row">GPT-6-Astra</th>
+                <td><span class="type-badge agent">Agent</span></td>
+                <td>未核实</td>
+              </tr>
+              <tr>
+                <td class="value">—</td>
+                <th scope="row">DeepSeek-Flash</th>
+                <td><span class="type-badge agent">Agent</span></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td class="value">—</td>
+                <th scope="row">GPT-5.5</th>
+                <td><span class="type-badge agent">Agent</span></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td class="value">—</td>
+                <th scope="row">GO-3 Nano Preview</th>
+                <td><span class="type-badge agent">Agent + WAM</span></td>
+                <td>总量未核实，VLM 为 2B</td>
+              </tr>
+              <tr>
+                <td class="value">—</td>
+                <th scope="row">EmbodiedEvo</th>
+                <td><span class="type-badge agent">Agent</span></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td class="value">—</td>
+                <th scope="row">PhysicalRSI</th>
+                <td><span class="type-badge agent">Agent + VLA</span></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td class="value">—</td>
+                <th scope="row">HexaShell-Preview</th>
+                <td><span class="type-badge agent">Agent</span></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td class="value">—</td>
+                <th scope="row">PyRUA-Lean</th>
+                <td><span class="type-badge agent">Agent</span></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td class="value">—</td>
+                <th scope="row">Q0-Preview</th>
+                <td><span class="type-badge agent">Agent</span></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td class="value">—</td>
+                <th scope="row">SOLVE</th>
+                <td><span class="type-badge agent">Agent</span></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td class="value">—</td>
+                <th scope="row">Agent-as-Policy</th>
+                <td><span class="type-badge agent">Agent</span></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td class="value">—</td>
+                <th scope="row">SenseNova-RoboRSI</th>
+                <td><span class="type-badge agent">Agent + VLA</span></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td class="value">—</td>
+                <th scope="row">JoyAI-VL</th>
+                <td><span class="type-badge agent">Agent</span></td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td class="value">—</td>
+                <th scope="row">Mibot-RUA</th>
+                <td><span class="type-badge agent">Agent</span></td>
+                <td>—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        </details>
+      </section>
+
+      <section class="chapter" aria-labelledby="vlabench-策略榜">
+        <h2 id="vlabench-策略榜">VLABench 策略榜</h2>
+        <p>本表采用论文的 <strong>十任务、五赛道平均成功率</strong>。五条赛道覆盖分布内、未见类别、常识、语义指令和未见纹理。<a href="https://vlabench.github.io/" target="_blank" rel="noreferrer">VLABench 项目</a></p>
+        <div class="table-scroll vla-results" role="group" tabindex="0" aria-label="数据表，可横向滚动">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col" class="value">名次</th>
+                <th scope="col">方法</th>
+                <th scope="col" class="method-type">方法类型</th>
+                <th scope="col">参数量（口径）</th>
+                <th scope="col" class="score">Avg SR %</th>
+                <th scope="col">依据</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="value">1</td>
+                <th scope="row">Motubrain 2.0</th>
+                <td><span class="type-badge geometry">WAM · 3D 条件</span></td>
+                <td>20B</td>
+                <td class="score"><strong>67.08</strong></td>
+                <td><a href="https://www.motubrain.cn/assets/motubrain-2-tech-report.pdf" target="_blank" rel="noreferrer">来源</a></td>
+              </tr>
+              <tr>
+                <td class="value">2</td>
+                <th scope="row">Gnomon4D</th>
+                <td><span class="type-badge geometry">4D WAM · 点运动 †</span></td>
+                <td>6.76B</td>
+                <td class="score"><strong>62.50</strong></td>
+                <td><a href="https://arxiv.org/html/2611.02474" target="_blank" rel="noreferrer">来源</a> · <a href="https://arxiv.org/html/2611.02474v1" target="_blank" rel="noreferrer">规模</a></td>
+              </tr>
+              <tr>
+                <td class="value">3</td>
+                <th scope="row">Xiaomi-Robotics-1</th>
+                <td><span class="type-badge vla">VLA</span></td>
+                <td>5.1B</td>
+                <td class="score"><strong>59.10</strong></td>
+                <td><a href="https://arxiv.org/html/2607.15330v2" target="_blank" rel="noreferrer">来源</a> · <a href="https://huggingface.co/XiaomiRobotics/Xiaomi-Robotics-1-VLABench" target="_blank" rel="noreferrer">规模</a></td>
+              </tr>
+              <tr>
+                <td class="value">4</td>
+                <th scope="row">OpenWAM-α</th>
+                <td><span class="type-badge wam">WAM</span></td>
+                <td>约 6B（视频＋动作网络）</td>
+                <td class="score"><strong>58.90</strong></td>
+                <td><a href="https://github.com/OpenWAM-Official/OpenWAM/blob/main/benchmarks/vlabench/README.md" target="_blank" rel="noreferrer">来源</a> · <a href="https://arxiv.org/html/2611.02474v1" target="_blank" rel="noreferrer">规模</a></td>
+              </tr>
+              <tr>
+                <td class="value">5</td>
+                <th scope="row">UNITAS</th>
+                <td><span class="type-badge geometry">4D WAM · 点轨迹 †</span></td>
+                <td>1.6945B</td>
+                <td class="score"><strong>56.20</strong></td>
+                <td><a href="https://arxiv.org/html/2610.12099" target="_blank" rel="noreferrer">来源</a> · <a href="https://unitas-wam.github.io/assets/paper-20260928/UNITAS.pdf" target="_blank" rel="noreferrer">规模</a></td>
+              </tr>
+              <tr>
+                <td class="value">6</td>
+                <th scope="row">RynnVLA-Latent-4B</th>
+                <td><span class="type-badge geometry">VLA · 3D 监督 †</span></td>
+                <td>5.04B</td>
+                <td class="score"><strong>51.90</strong></td>
+                <td><a href="https://arxiv.org/html/2610.34356" target="_blank" rel="noreferrer">表 7</a></td>
+              </tr>
+              <tr>
+                <td class="value">7</td>
+                <th scope="row">Pi-05</th>
+                <td><span class="type-badge vla">VLA</span></td>
+                <td>约 3.6B（基础权重）</td>
+                <td class="score"><strong>48.10</strong></td>
+                <td><a href="https://taoshuaiz.github.io/ERVLA/" target="_blank" rel="noreferrer">来源</a> · <a href="https://huggingface.co/api/models/lerobot/pi05_base" target="_blank" rel="noreferrer">规模</a></td>
+              </tr>
+              <tr>
+                <td class="value">8</td>
+                <th scope="row">RynnVLA-Latent-2B</th>
+                <td><span class="type-badge geometry">VLA · 3D 监督 †</span></td>
+                <td>2.51B</td>
+                <td class="score"><strong>37.20</strong></td>
+                <td><a href="https://arxiv.org/html/2610.34356" target="_blank" rel="noreferrer">表 7</a></td>
+              </tr>
+              <tr>
+                <td class="value">9</td>
+                <th scope="row">Pi-0</th>
+                <td><span class="type-badge vla">VLA</span></td>
+                <td>约 3.3B</td>
+                <td class="score"><strong>29.40</strong></td>
+                <td><a href="https://huggingface.co/VLABench/pi0-primitive-10task" target="_blank" rel="noreferrer">来源</a> · <a href="https://www.physicalintelligence.company/download/pi0.pdf" target="_blank" rel="noreferrer">规模</a></td>
+              </tr>
+              <tr>
+                <td class="value">9</td>
+                <th scope="row">X-VLA</th>
+                <td><span class="type-badge vla">VLA</span></td>
+                <td>0.9B</td>
+                <td class="score"><strong>29.40</strong></td>
+                <td><a href="https://arxiv.org/html/2610.12099" target="_blank" rel="noreferrer">来源</a> · <a href="https://arxiv.org/html/2510.10274v1" target="_blank" rel="noreferrer">规模</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>UNITAS 和 Gnomon4D 在本表都有可追溯成绩。PointWorld 和 PointWAM 也纳入过核查，两者在这两个目标协议下的闭环成绩尚未核实。 <a href="https://arxiv.org/abs/2610.12099" target="_blank" rel="noreferrer">UNITAS</a> · <a href="https://arxiv.org/html/2611.02474" target="_blank" rel="noreferrer">Gnomon4D</a> · <a href="https://arxiv.org/abs/2601.03782" target="_blank" rel="noreferrer">PointWorld</a> · <a href="https://arxiv.org/abs/2610.02840" target="_blank" rel="noreferrer">PointWAM</a></p>
+      </section>
+
+      <section class="chapter" aria-labelledby="agent-专榜">
+        <h2 id="agent-专榜">Agent 专榜</h2>
+        <h3 id="robotwin-2-0">RoboTwin 2.0</h3>
+        <p>按每种方法的代表配置列出全 50 项任务的随机场景成绩。这里同时包含 clean 到 random 的迁移和零示范测试，回合数及可用经验见各行。曾在随机域开发、只做任务子集，或该训练条件尚未核实的结果放在补充表。</p>
+        <p><a href="./research-assets/embodied-rsi/robotwin-vlabench-agent-leaderboards.csv">下载 Agent CSV（含模型和参数量口径）</a></p>
+        <div class="table-scroll agent-results" role="group" tabindex="0" aria-label="数据表，可横向滚动">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col" class="value">名次</th>
+                <th scope="col">方法</th>
+                <th scope="col" class="method-type">类型</th>
+                <th scope="col">模型或执行器</th>
+                <th scope="col" class="value">年月</th>
+                <th scope="col" class="score">成功率</th>
+                <th scope="col">覆盖</th>
+                <th scope="col">设置</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="value">1</td>
+                <th scope="row"><a href="https://arxiv.org/html/2611.32238" target="_blank" rel="noreferrer">Boundary-Aware Policy Learning</a></th>
+                <td><span class="type-badge agent">Agent + VLA</span></td>
+                <td>Claude Opus 5.5</td>
+                <td class="value"><a href="https://arxiv.org/abs/2611.32238" target="_blank" rel="noreferrer">2026.11</a></td>
+                <td class="score"><strong>98.4%</strong></td>
+                <td>492/500</td>
+                <td>Clean 探索；2,699 条接触段示范微调 π0.5，覆盖 147 个子任务。</td>
+              </tr>
+              <tr>
+                <td class="value">2</td>
+                <th scope="row"><a href="https://arxiv.org/pdf/2611.12885#page=8" target="_blank" rel="noreferrer">RoboScript</a></th>
+                <td><span class="type-badge agent">Agent</span></td>
+                <td>GPT-6.1 Sol</td>
+                <td class="value"><a href="https://arxiv.org/abs/2611.12885" target="_blank" rel="noreferrer">2026.11</a></td>
+                <td class="score"><strong>83.2%</strong></td>
+                <td>416/500</td>
+                <td>每任务 1 条 clean 示范，在 clean 场景排练；冻结任务记忆后测试。</td>
+              </tr>
+              <tr>
+                <td class="value">3</td>
+                <th scope="row"><a href="https://arxiv.org/html/2611.27689#S3.T1" target="_blank" rel="noreferrer">Embodied-Harness</a></th>
+                <td><span class="type-badge agent">Agent</span></td>
+                <td>GPT-6 Astra</td>
+                <td class="value"><a href="https://arxiv.org/abs/2611.27689" target="_blank" rel="noreferrer">2026.11</a></td>
+                <td class="score"><strong>82.4%</strong></td>
+                <td>412/500</td>
+                <td>0 条任务示范；Actor 执行、Reflector 从交互经验更新操作指导。</td>
+              </tr>
+              <tr>
+                <td class="value">4</td>
+                <th scope="row"><a href="https://arxiv.org/html/2611.34778#A7.T35" target="_blank" rel="noreferrer">X-Harness · Offline</a></th>
+                <td><span class="type-badge agent">Agent + VLA</span></td>
+                <td>Claude Opus 5.5</td>
+                <td class="value"><a href="https://arxiv.org/abs/2611.34778" target="_blank" rel="noreferrer">2026.11</a></td>
+                <td class="score"><strong>80.9%</strong></td>
+                <td>50 × ≥20</td>
+                <td>在 clean 演化并冻结策略代码；测试时由代码调用 π0.5 和运动工具。</td>
+              </tr>
+              <tr>
+                <td class="value">5</td>
+                <th scope="row"><a href="https://robodawn.top/" target="_blank" rel="noreferrer">RoboDawn · one-shot</a></th>
+                <td><span class="type-badge agent">Agent</span></td>
+                <td>GPT-6 Astra</td>
+                <td class="value"><a href="https://arxiv.org/abs/2609.22966" target="_blank" rel="noreferrer">2026.09</a></td>
+                <td class="score"><strong>73.6%</strong></td>
+                <td>368/500</td>
+                <td>每任务 1 条 clean 示范置入上下文；模型逐轮发出移动、旋转和夹爪命令。</td>
+              </tr>
+              <tr>
+                <td class="value">6</td>
+                <th scope="row"><a href="https://arxiv.org/html/2611.32238" target="_blank" rel="noreferrer">Harness VLA</a></th>
+                <td><span class="type-badge agent">Agent + VLA</span></td>
+                <td>Claude Opus 5.5</td>
+                <td class="value"><a href="https://arxiv.org/abs/2607.08448" target="_blank" rel="noreferrer">2026.07</a></td>
+                <td class="score"><strong>72.0%</strong></td>
+                <td>360/500</td>
+                <td>Boundary-Aware 作者复测；使用 clean 探索记忆及 LingBot-VLA。</td>
+              </tr>
+              <tr>
+                <td class="value">7</td>
+                <th scope="row"><a href="https://arxiv.org/html/2611.32238" target="_blank" rel="noreferrer">ORA</a></th>
+                <td><span class="type-badge agent">Agent</span></td>
+                <td>Claude Opus 5.5</td>
+                <td class="value"><a href="https://haoailab.com/blogs/ora/" target="_blank" rel="noreferrer">2026.10</a></td>
+                <td class="score"><strong>70.0%</strong></td>
+                <td>350/500</td>
+                <td>Boundary-Aware 作者复测；预设感知与运动工具，无任务探索及记忆。</td>
+              </tr>
+              <tr>
+                <td class="value">8</td>
+                <th scope="row"><a href="https://dagroup-pku.github.io/PyRUA-Lean/docs/robots/robotwin/" target="_blank" rel="noreferrer">PyRUA-Lean</a></th>
+                <td><span class="type-badge agent">Agent + VLA</span></td>
+                <td>GPT-6 Astra</td>
+                <td class="value"><a href="https://arxiv.org/abs/2610.01939" target="_blank" rel="noreferrer">2026.10</a></td>
+                <td class="score"><strong>69.2%</strong></td>
+                <td>173/250</td>
+                <td>RPent 随机场景；生成 Python 控制代码，可选调用冻结的 LingBot-VLA。</td>
+              </tr>
+              <tr>
+                <td class="value">9</td>
+                <th scope="row"><a href="https://arxiv.org/html/2611.32238" target="_blank" rel="noreferrer">AGP</a></th>
+                <td><span class="type-badge agent">Agent</span></td>
+                <td>Claude Opus 5.5</td>
+                <td class="value"><a href="https://arxiv.org/abs/2609.12541" target="_blank" rel="noreferrer">2026.09</a></td>
+                <td class="score"><strong>56.0%</strong></td>
+                <td>280/500</td>
+                <td>Boundary-Aware 作者复测；仅凭 RGB，在运行时编写感知和控制程序。</td>
+              </tr>
+              <tr>
+                <td class="value">10</td>
+                <th scope="row"><a href="https://arxiv.org/html/2611.34675" target="_blank" rel="noreferrer">RoboEvo² · Hybrid R0</a></th>
+                <td><span class="type-badge agent">Agent + VLA</span></td>
+                <td>GPT-6 Astra</td>
+                <td class="value"><a href="https://arxiv.org/abs/2611.34675" target="_blank" rel="noreferrer">2026.11</a></td>
+                <td class="score"><strong>48.8%</strong></td>
+                <td>50 × 100</td>
+                <td>论文第 0 轮；初始策略由 2,500 条 clean 轨迹训练。第 5 轮另见下页。</td>
+              </tr>
+              <tr>
+                <td class="value">11</td>
+                <th scope="row"><a href="https://arxiv.org/html/2611.32016#S3.T1" target="_blank" rel="noreferrer">RoboHarness-RL</a></th>
+                <td><span class="type-badge agent">Agent</span></td>
+                <td>Qwen3.5-9B</td>
+                <td class="value"><a href="https://arxiv.org/abs/2611.32016" target="_blank" rel="noreferrer">2026.11</a></td>
+                <td class="score"><strong>38.0%</strong></td>
+                <td>95/250</td>
+                <td>仅在 clean 域做 SFT 和 RL；在 ORA 发布的随机场景种子上调用工具。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <details>
+          <summary>RoboTwin 其他配置</summary>
+        <div class="table-scroll agent-results" role="group" tabindex="0" aria-label="数据表，可横向滚动">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">方法</th>
+                <th scope="col" class="method-type">类型</th>
+                <th scope="col">模型或执行器</th>
+                <th scope="col" class="value">年月</th>
+                <th scope="col" class="score">成功率</th>
+                <th scope="col">覆盖</th>
+                <th scope="col">设置</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><a href="https://arxiv.org/pdf/2611.12885#page=8" target="_blank" rel="noreferrer">RoboScript</a></th>
+                <td><span class="type-badge agent">Agent</span></td>
+                <td>DeepSeek V4.1 Flash</td>
+                <td class="value"><a href="https://arxiv.org/abs/2611.12885" target="_blank" rel="noreferrer">2026.11</a></td>
+                <td class="score"><strong>78.4%</strong></td>
+                <td>50 × 10</td>
+                <td>1 条 clean 示范，clean 排练</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://arxiv.org/html/2611.34778#A7.T35" target="_blank" rel="noreferrer">X-Harness · Offline</a></th>
+                <td><span class="type-badge agent">Agent + VLA</span></td>
+                <td>Claude Sonnet 5.5</td>
+                <td class="value"><a href="https://arxiv.org/abs/2611.34778" target="_blank" rel="noreferrer">2026.11</a></td>
+                <td class="score"><strong>78.4%</strong></td>
+                <td>50 × ≥20</td>
+                <td>clean 演化策略代码</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://arxiv.org/pdf/2611.12885#page=8" target="_blank" rel="noreferrer">RoboScript</a></th>
+                <td><span class="type-badge agent">Agent</span></td>
+                <td>GPT-5.6 Luna</td>
+                <td class="value"><a href="https://arxiv.org/abs/2611.12885" target="_blank" rel="noreferrer">2026.11</a></td>
+                <td class="score"><strong>76.0%</strong></td>
+                <td>50 × 10</td>
+                <td>1 条 clean 示范，clean 排练</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://arxiv.org/html/2611.34778#A7.T35" target="_blank" rel="noreferrer">X-Harness · Offline</a></th>
+                <td><span class="type-badge agent">Agent + VLA</span></td>
+                <td>Gemini 3.8 Flash</td>
+                <td class="value"><a href="https://arxiv.org/abs/2611.34778" target="_blank" rel="noreferrer">2026.11</a></td>
+                <td class="score"><strong>75.9%</strong></td>
+                <td>50 × ≥20</td>
+                <td>clean 演化策略代码</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://freemty.github.io/ora/appendix/" target="_blank" rel="noreferrer">ORA</a></th>
+                <td><span class="type-badge agent">Agent</span></td>
+                <td>DeepSeek V4.1 Flash</td>
+                <td class="value"><a href="https://haoailab.com/blogs/ora/" target="_blank" rel="noreferrer">2026.10</a></td>
+                <td class="score"><strong>69.2%</strong></td>
+                <td>50 × 5</td>
+                <td>原作者发布，173/250，直接在随机场景评测</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://arxiv.org/html/2611.32016#S3.T1" target="_blank" rel="noreferrer">PyRUA-Lean · 无 VLA</a></th>
+                <td><span class="type-badge agent">Agent</span></td>
+                <td>GPT-6 Astra</td>
+                <td class="value"><a href="https://arxiv.org/abs/2610.01939" target="_blank" rel="noreferrer">2026.10</a></td>
+                <td class="score"><strong>68.8%</strong></td>
+                <td>50 × 5</td>
+                <td>无 VLA 配置，RoboHarness-RL 表 3 汇录</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://rpent.readthedocs.io/en/stable/rst_source/leaderboard/performance.html" target="_blank" rel="noreferrer">Harness VLA / RPent</a></th>
+                <td><span class="type-badge agent">Agent + VLA</span></td>
+                <td>GPT-5.5 xhigh</td>
+                <td class="value"><a href="https://arxiv.org/abs/2607.08448" target="_blank" rel="noreferrer">2026.07</a></td>
+                <td class="score"><strong>62.4%</strong></td>
+                <td>50 × 5</td>
+                <td>官方 RPent 配置，使用 clean 成功轨迹作为经验</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://rpent.readthedocs.io/en/stable/rst_source/leaderboard/performance.html" target="_blank" rel="noreferrer">Harness VLA / RPent</a></th>
+                <td><span class="type-badge agent">Agent + VLA</span></td>
+                <td>Claude Opus 4.7 max</td>
+                <td class="value"><a href="https://arxiv.org/abs/2607.08448" target="_blank" rel="noreferrer">2026.07</a></td>
+                <td class="score"><strong>58.4%</strong></td>
+                <td>50 × 5</td>
+                <td>官方 RPent 配置，使用 clean 成功轨迹作为经验</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://robodawn.top/" target="_blank" rel="noreferrer">RoboDawn · zero-shot</a></th>
+                <td><span class="type-badge agent">Agent</span></td>
+                <td>GPT-6 Astra</td>
+                <td class="value"><a href="https://arxiv.org/abs/2609.22966" target="_blank" rel="noreferrer">2026.09</a></td>
+                <td class="score"><strong>53.2%</strong></td>
+                <td>50 × 10</td>
+                <td>0 条任务示范</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://arxiv.org/html/2611.32016#S3.T1" target="_blank" rel="noreferrer">LiteHarness</a></th>
+                <td><span class="type-badge agent">Agent</span></td>
+                <td>Qwen3.5-27B</td>
+                <td class="value"><a href="https://arxiv.org/abs/2611.32016" target="_blank" rel="noreferrer">2026.11</a></td>
+                <td class="score"><strong>29.6%</strong></td>
+                <td>50 × 5</td>
+                <td>基础模型，调用工具</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://arxiv.org/html/2611.32016#S3.T1" target="_blank" rel="noreferrer">RoboHarness-RL · SFT</a></th>
+                <td><span class="type-badge agent">Agent</span></td>
+                <td>Qwen3.5-9B</td>
+                <td class="value"><a href="https://arxiv.org/abs/2611.32016" target="_blank" rel="noreferrer">2026.11</a></td>
+                <td class="score"><strong>26.4%</strong></td>
+                <td>50 × 5</td>
+                <td>仅 clean SFT</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://arxiv.org/html/2611.32016#S3.T1" target="_blank" rel="noreferrer">LiteHarness</a></th>
+                <td><span class="type-badge agent">Agent</span></td>
+                <td>Qwen3.5-9B</td>
+                <td class="value"><a href="https://arxiv.org/abs/2611.32016" target="_blank" rel="noreferrer">2026.11</a></td>
+                <td class="score"><strong>15.6%</strong></td>
+                <td>50 × 5</td>
+                <td>基础模型，调用工具</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://arxiv.org/html/2611.32016#S3.T1" target="_blank" rel="noreferrer">ORA</a></th>
+                <td><span class="type-badge agent">Agent</span></td>
+                <td>Qwen3.5-9B</td>
+                <td class="value"><a href="https://haoailab.com/blogs/ora/" target="_blank" rel="noreferrer">2026.10</a></td>
+                <td class="score"><strong>6.8%</strong></td>
+                <td>50 × 5</td>
+                <td>9B 复测</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://arxiv.org/html/2611.32016#S3.T1" target="_blank" rel="noreferrer">K1</a></th>
+                <td><span class="type-badge agent">Agent</span></td>
+                <td>Qwen3.5-9B</td>
+                <td class="value"><a href="https://arxiv.org/abs/2609.29389" target="_blank" rel="noreferrer">2026.09</a></td>
+                <td class="score"><strong>2.8%</strong></td>
+                <td>50 × 5</td>
+                <td>9B 复测</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        </details>
+        <details>
+          <summary>RoboTwin 随机场景测试补充表</summary>
+        <div class="table-scroll agent-results" role="group" tabindex="0" aria-label="数据表，可横向滚动">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">方法</th>
+                <th scope="col" class="method-type">类型</th>
+                <th scope="col">模型或执行器</th>
+                <th scope="col" class="value">年月</th>
+                <th scope="col" class="score">成功率</th>
+                <th scope="col">覆盖</th>
+                <th scope="col">设置</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><a href="https://arxiv.org/html/2610.23479" target="_blank" rel="noreferrer">HexaShell</a></th>
+                <td><span class="type-badge agent">Agent</span></td>
+                <td>代码 Agent</td>
+                <td class="value"><a href="https://arxiv.org/abs/2610.23479" target="_blank" rel="noreferrer">2026.10</a></td>
+                <td class="score"><strong>96.8%</strong></td>
+                <td>50 × 15</td>
+                <td>利用随机场景开发技能；冻结技能后成功 726/750。</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://arxiv.org/html/2611.30111" target="_blank" rel="noreferrer">RoboThink</a></th>
+                <td><span class="type-badge agent">Agent + WAM</span></td>
+                <td>Claude Opus 5.5</td>
+                <td class="value"><a href="https://arxiv.org/abs/2611.30111" target="_blank" rel="noreferrer">2026.11</a></td>
+                <td class="score"><strong>91%</strong></td>
+                <td>50 × 20</td>
+                <td>无漂移；Fast-WAM 训练含 25,000 条随机域示范。随机漂移时为 57%。</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://arxiv.org/html/2610.36013#S6.T4" target="_blank" rel="noreferrer">OmniBrain-0 · few-shot</a></th>
+                <td><span class="type-badge agent">Agent + VLA</span></td>
+                <td>GPT-5.6 Sol</td>
+                <td class="value"><a href="https://arxiv.org/abs/2610.36013" target="_blank" rel="noreferrer">2026.10</a></td>
+                <td class="score"><strong>90.4%</strong></td>
+                <td>50 × 5</td>
+                <td>作者分别列 Clean 和 Randomized；任务经验的 clean-only 条件未核实。</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://arxiv.org/html/2610.36013#S6.T4" target="_blank" rel="noreferrer">OmniBrain-0 · RSI</a></th>
+                <td><span class="type-badge agent">Agent + VLA</span></td>
+                <td>OmniBrain-0</td>
+                <td class="value"><a href="https://arxiv.org/abs/2610.36013" target="_blank" rel="noreferrer">2026.10</a></td>
+                <td class="score"><strong>88.4%</strong></td>
+                <td>50 × 5</td>
+                <td>蒸馏与自改进版本；开源 9B 基础版在同表得 87.6%，4B 版 86.4%。</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://arxiv.org/html/2611.34675" target="_blank" rel="noreferrer">RoboEvo² · Hybrid R5</a></th>
+                <td><span class="type-badge agent">Agent + VLA</span></td>
+                <td>GPT-6 Astra</td>
+                <td class="value"><a href="https://arxiv.org/abs/2611.34675" target="_blank" rel="noreferrer">2026.11</a></td>
+                <td class="score"><strong>87.4%</strong></td>
+                <td>50 × 100</td>
+                <td>2,500 条 clean 初始轨迹，随后在随机域自采 5,000 条轨迹并迭代五轮。</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://arxiv.org/html/2609.29389" target="_blank" rel="noreferrer">Robo-Harness K1</a></th>
+                <td><span class="type-badge agent">Agent</span></td>
+                <td>Gemini 3.7 Flash</td>
+                <td class="value"><a href="https://arxiv.org/abs/2609.29389" target="_blank" rel="noreferrer">2026.09</a></td>
+                <td class="score"><strong>28%</strong></td>
+                <td>10 项 / 86 回合</td>
+                <td>零样本迁移；28.0% 为任务宏平均。按回合计成功 25/86。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        </details>
+        <h3 id="vlabench">VLABench</h3>
+        <p>各套件使用各自的任务清单和成功判定，表内才有直接的分数比较。</p>
+        <h4 id="x-harness-·-五赛道-49-个任务配置">X-Harness · 五赛道 49 个任务配置</h4>
+        <div class="table-scroll agent-results" role="group" tabindex="0" aria-label="数据表，可横向滚动">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">方法</th>
+                <th scope="col" class="method-type">类型</th>
+                <th scope="col">模型或执行器</th>
+                <th scope="col" class="value">年月</th>
+                <th scope="col" class="score">成功率</th>
+                <th scope="col">覆盖</th>
+                <th scope="col">设置</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><a href="https://arxiv.org/html/2611.34778#S6.T2" target="_blank" rel="noreferrer">X-Harness · Semi-online</a></th>
+                <td><span class="type-badge agent">Agent + VLA</span></td>
+                <td>Claude Opus 5.5</td>
+                <td class="value"><a href="https://arxiv.org/abs/2611.34778" target="_blank" rel="noreferrer">2026.11</a></td>
+                <td class="score"><strong>70.6%</strong></td>
+                <td>49 × 20</td>
+                <td>运行时允许 VLM 接管；使用冻结 π0.5 和运动基元。</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://arxiv.org/html/2611.34778#S6.T2" target="_blank" rel="noreferrer">X-Harness · Offline</a></th>
+                <td><span class="type-badge agent">Agent + VLA</span></td>
+                <td>Claude Opus 5.5</td>
+                <td class="value"><a href="https://arxiv.org/abs/2611.34778" target="_blank" rel="noreferrer">2026.11</a></td>
+                <td class="score"><strong>68.3%</strong></td>
+                <td>49 × 20</td>
+                <td>测试时不再调用 VLM；使用冻结 π0.5 和运动基元。</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://arxiv.org/html/2611.34778#S6.T2" target="_blank" rel="noreferrer">X-Harness · Semi-online</a></th>
+                <td><span class="type-badge agent">Agent + VLA</span></td>
+                <td>Claude Sonnet 5.5</td>
+                <td class="value"><a href="https://arxiv.org/abs/2611.34778" target="_blank" rel="noreferrer">2026.11</a></td>
+                <td class="score"><strong>54.2%</strong></td>
+                <td>49 × 20</td>
+                <td>运行时允许 VLM 接管；使用冻结 π0.5 和运动基元。</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://arxiv.org/html/2611.34778#S6.T2" target="_blank" rel="noreferrer">X-Harness · Offline</a></th>
+                <td><span class="type-badge agent">Agent + VLA</span></td>
+                <td>Claude Sonnet 5.5</td>
+                <td class="value"><a href="https://arxiv.org/abs/2611.34778" target="_blank" rel="noreferrer">2026.11</a></td>
+                <td class="score"><strong>52.1%</strong></td>
+                <td>49 × 20</td>
+                <td>测试时不再调用 VLM；使用冻结 π0.5 和运动基元。</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://arxiv.org/html/2611.34778#S6.T2" target="_blank" rel="noreferrer">X-Harness · Semi-online</a></th>
+                <td><span class="type-badge agent">Agent + VLA</span></td>
+                <td>Gemini 3.8 Flash</td>
+                <td class="value"><a href="https://arxiv.org/abs/2611.34778" target="_blank" rel="noreferrer">2026.11</a></td>
+                <td class="score"><strong>39.4%</strong></td>
+                <td>49 × 20</td>
+                <td>运行时允许 VLM 接管；使用冻结 π0.5 和运动基元。</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://arxiv.org/html/2611.34778#S6.T2" target="_blank" rel="noreferrer">X-Harness · Offline</a></th>
+                <td><span class="type-badge agent">Agent + VLA</span></td>
+                <td>Gemini 3.8 Flash</td>
+                <td class="value"><a href="https://arxiv.org/abs/2611.34778" target="_blank" rel="noreferrer">2026.11</a></td>
+                <td class="score"><strong>36.3%</strong></td>
+                <td>49 × 20</td>
+                <td>测试时不再调用 VLM；使用冻结 π0.5 和运动基元。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <h4 id="embodied-agent-arena-·-25-个固定案例">Embodied Agent Arena · 25 个固定案例</h4>
+        <div class="table-scroll summary-table" role="group" tabindex="0" aria-label="数据表，可横向滚动">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">执行模型</th>
+                <th scope="col">成功案例</th>
+                <th scope="col" class="score">成功率</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Claude Opus 5.5</th>
+                <td>19/25</td>
+                <td class="score"><strong>76%</strong></td>
+              </tr>
+              <tr>
+                <th scope="row">GPT-6 Astra</th>
+                <td>18/25</td>
+                <td class="score"><strong>72%</strong></td>
+              </tr>
+              <tr>
+                <th scope="row">Gemini 4 Argon</th>
+                <td>16/25</td>
+                <td class="score"><strong>64%</strong></td>
+              </tr>
+              <tr>
+                <th scope="row">Claude Fable 5.1</th>
+                <td>15/25</td>
+                <td class="score"><strong>60%</strong></td>
+              </tr>
+              <tr>
+                <th scope="row">GPT-6 Sol</th>
+                <td>13/25</td>
+                <td class="score"><strong>52%</strong></td>
+              </tr>
+              <tr>
+                <th scope="row">Gemini 3.8 Flash</th>
+                <td>9/25</td>
+                <td class="score"><strong>36%</strong></td>
+              </tr>
+              <tr>
+                <th scope="row">DeepSeek V4.1 Flash-1017</th>
+                <td>9/25</td>
+                <td class="score"><strong>36%</strong></td>
+              </tr>
+              <tr>
+                <th scope="row">Qwen3.5-397B-A17B</th>
+                <td>6/25</td>
+                <td class="score"><strong>24%</strong></td>
+              </tr>
+              <tr>
+                <th scope="row">Qwen3.5-27B</th>
+                <td>6/25</td>
+                <td class="score"><strong>24%</strong></td>
+              </tr>
+              <tr>
+                <th scope="row">Qwen3.8 Max</th>
+                <td>5/25</td>
+                <td class="score"><strong>20%</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p><a href="https://arxiv.org/html/2610.00854v3#A4.T28" target="_blank" rel="noreferrer">Embodied Agent Arena 原始计数，表 A28</a></p>
+        <details>
+          <summary>Embodied First Exam · Core 与 All</summary>
+        <p>每题要求同时通过 Standard 和 Privileged。Core 固定两题。All 按各模型已有的双模式结果计分，各行覆盖不同。<a href="https://www.embodied-first-exam.ai/suite/vlabench/" target="_blank" rel="noreferrer">评测页</a></p>
+        <div class="table-scroll summary-table" role="group" tabindex="0" aria-label="数据表，可横向滚动">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">模型</th>
+                <th scope="col">框架</th>
+                <th scope="col">Core 双模式通过</th>
+                <th scope="col">All 双模式通过／已评</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">GPT-6 Luna</th>
+                <td>Codex</td>
+                <td>—</td>
+                <td>13/36</td>
+              </tr>
+              <tr>
+                <th scope="row">Claude Opus 5.5</th>
+                <td>Claude Code</td>
+                <td>1/2</td>
+                <td>2/3</td>
+              </tr>
+              <tr>
+                <th scope="row">GPT-6 Astra</th>
+                <td>Codex</td>
+                <td>0/2</td>
+                <td>1/3</td>
+              </tr>
+              <tr>
+                <th scope="row">DeepSeek V4.1 Flash</th>
+                <td>DeepSeek Harness</td>
+                <td>0/2</td>
+                <td>0/3</td>
+              </tr>
+              <tr>
+                <th scope="row">GLM 5.3 Flash</th>
+                <td>Claude Code</td>
+                <td>0/2</td>
+                <td>0/3</td>
+              </tr>
+              <tr>
+                <th scope="row">Gemini 4 Argon</th>
+                <td>Antigravity</td>
+                <td>0/2</td>
+                <td>0/3</td>
+              </tr>
+              <tr>
+                <th scope="row">Claude Fable 5.2</th>
+                <td>Claude Code</td>
+                <td>1/2</td>
+                <td>1/2</td>
+              </tr>
+              <tr>
+                <th scope="row">GPT-6.1 Sol</th>
+                <td>Codex</td>
+                <td>1/2</td>
+                <td>1/2</td>
+              </tr>
+              <tr>
+                <th scope="row">GPT-6.2 Astra</th>
+                <td>Codex</td>
+                <td>1/2</td>
+                <td>1/2</td>
+              </tr>
+              <tr>
+                <th scope="row">Gemini 3.8 Flash</th>
+                <td>Antigravity</td>
+                <td>0/2</td>
+                <td>0/2</td>
+              </tr>
+              <tr>
+                <th scope="row">Kimi 3.1 Pro</th>
+                <td>Claude Code</td>
+                <td>0/2</td>
+                <td>0/2</td>
+              </tr>
+              <tr>
+                <th scope="row">Qwen4 Max</th>
+                <td>Claude Code</td>
+                <td>0/2</td>
+                <td>0/2</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        </details>
+        <details>
+          <summary>VLABench · 其他论文的独立协议</summary>
+        <p><strong>C1–C5</strong></p>
+        <div class="table-scroll agent-results" role="group" tabindex="0" aria-label="数据表，可横向滚动">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">方法</th>
+                <th scope="col" class="method-type">类型</th>
+                <th scope="col">模型或执行器</th>
+                <th scope="col" class="value">年月</th>
+                <th scope="col" class="score">成功率</th>
+                <th scope="col">覆盖</th>
+                <th scope="col">设置</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><a href="https://openreview.net/forum?id=Iu4khDXeyy" target="_blank" rel="noreferrer">EmbodiedHarness</a></th>
+                <td><span class="type-badge agent">Agent</span></td>
+                <td>Qwen3.8-27B Max</td>
+                <td class="value"><a href="https://iclr.cc/Conferences/2027/CallForPapers" target="_blank" rel="noreferrer">2026.09（投稿期）</a></td>
+                <td class="score"><strong>48.9%</strong></td>
+                <td>五个能力类别</td>
+                <td>封存测试的类别平均。作者摘要与公开答辩；初始 Agent 为 34.8%。</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://acceptodds.com/papers/iclr2027-23877" target="_blank" rel="noreferrer">Evo-Harness</a></th>
+                <td><span class="type-badge agent">Agent</span></td>
+                <td>Qwen3.8-27B Max</td>
+                <td class="value"><a href="https://arxiv.org/abs/2608.15071" target="_blank" rel="noreferrer">2026.08</a></td>
+                <td class="score"><strong>46.0%</strong></td>
+                <td>五个能力类别</td>
+                <td>EmbodiedHarness 作者在同一执行器和协议中重跑；答辩表 W2。</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://acceptodds.com/papers/iclr2027-23877" target="_blank" rel="noreferrer">Zetta</a></th>
+                <td><span class="type-badge agent">Agent</span></td>
+                <td>Qwen3.8-27B Max</td>
+                <td class="value"><a href="https://arxiv.org/abs/2608.16590" target="_blank" rel="noreferrer">2026.08</a></td>
+                <td class="score"><strong>45.5%</strong></td>
+                <td>五个能力类别</td>
+                <td>EmbodiedHarness 作者在同一执行器和协议中重跑；答辩表 W2。</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://acceptodds.com/papers/iclr2027-23877" target="_blank" rel="noreferrer">SpaceMind</a></th>
+                <td><span class="type-badge agent">Agent</span></td>
+                <td>Qwen3.8-27B Max</td>
+                <td class="value"><a href="https://arxiv.org/abs/2604.14399" target="_blank" rel="noreferrer">2026.04</a></td>
+                <td class="score"><strong>37.2%</strong></td>
+                <td>五个能力类别</td>
+                <td>EmbodiedHarness 作者在同一执行器和协议中重跑；答辩表 W2。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>五赛道 · LoHo</strong></p>
+        <div class="table-scroll agent-results" role="group" tabindex="0" aria-label="数据表，可横向滚动">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">方法</th>
+                <th scope="col" class="method-type">类型</th>
+                <th scope="col">模型或执行器</th>
+                <th scope="col" class="value">年月</th>
+                <th scope="col" class="score">成功率</th>
+                <th scope="col">覆盖</th>
+                <th scope="col">设置</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><a href="https://arxiv.org/html/2604.21924v1" target="_blank" rel="noreferrer">LoHo-Manip</a></th>
+                <td><span class="type-badge agent">Agent + VLA</span></td>
+                <td>LoHo-Manip + π0.5</td>
+                <td class="value"><a href="https://arxiv.org/abs/2604.21924" target="_blank" rel="noreferrer">2026.04</a></td>
+                <td class="score"><strong>39%</strong></td>
+                <td>五赛道平均</td>
+                <td>训练高层任务管理器，输出子任务和空间轨迹，默认 π0.5 执行。</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://arxiv.org/html/2604.21924v1" target="_blank" rel="noreferrer">LoHo-Manip</a></th>
+                <td><span class="type-badge agent">Agent + VLA</span></td>
+                <td>LoHo-Manip + StarVLA</td>
+                <td class="value"><a href="https://arxiv.org/abs/2604.21924" target="_blank" rel="noreferrer">2026.04</a></td>
+                <td class="score"><strong>24%</strong></td>
+                <td>五赛道平均</td>
+                <td>更换底层执行器；StarVLA 单独执行 18%。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>C1–C4</strong></p>
+        <div class="table-scroll agent-results" role="group" tabindex="0" aria-label="数据表，可横向滚动">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">方法</th>
+                <th scope="col" class="method-type">类型</th>
+                <th scope="col">模型或执行器</th>
+                <th scope="col" class="value">年月</th>
+                <th scope="col" class="score">成功率</th>
+                <th scope="col">覆盖</th>
+                <th scope="col">设置</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><a href="https://arxiv.org/html/2608.11350#S4.T2" target="_blank" rel="noreferrer">SHAPER</a></th>
+                <td><span class="type-badge agent">Agent + VLA</span></td>
+                <td>Qwen3.6-27B + π0</td>
+                <td class="value"><a href="https://arxiv.org/abs/2608.11350" target="_blank" rel="noreferrer">2026.08</a></td>
+                <td class="score"><strong>34.5%</strong></td>
+                <td>4 × 200</td>
+                <td>15 回合演化、24 回合验证；冻结规划器和执行器，封存 800 回合测试。</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://arxiv.org/html/2608.11350#S4.T2" target="_blank" rel="noreferrer">Seed Agent</a></th>
+                <td><span class="type-badge agent">Agent + VLA</span></td>
+                <td>Qwen3.6-27B + π0</td>
+                <td class="value"><a href="https://arxiv.org/abs/2608.11350" target="_blank" rel="noreferrer">2026.08</a></td>
+                <td class="score"><strong>28.25%</strong></td>
+                <td>4 × 200</td>
+                <td>SHAPER 同论文的初始 Agent。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>长程任务</strong></p>
+        <div class="table-scroll agent-results" role="group" tabindex="0" aria-label="数据表，可横向滚动">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">方法</th>
+                <th scope="col" class="method-type">类型</th>
+                <th scope="col">模型或执行器</th>
+                <th scope="col" class="value">年月</th>
+                <th scope="col" class="score">成功率</th>
+                <th scope="col">覆盖</th>
+                <th scope="col">设置</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><a href="https://arxiv.org/html/2605.01772" target="_blank" rel="noreferrer">Anticipation-VLA</a></th>
+                <td><span class="type-badge agent">Agent + VLA</span></td>
+                <td>多模态子目标模型 + π0.5</td>
+                <td class="value"><a href="https://arxiv.org/abs/2605.01772" target="_blank" rel="noreferrer">2026.05</a></td>
+                <td class="score"><strong>4.2%</strong></td>
+                <td>论文长程任务</td>
+                <td>子目标模型递归规划；基准采集 100 条专家轨迹；完整任务成功率。</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://arxiv.org/html/2605.01772" target="_blank" rel="noreferrer">π0.5 + VLM</a></th>
+                <td><span class="type-badge agent">Agent + VLA</span></td>
+                <td>VLM + π0.5</td>
+                <td class="value"><a href="https://arxiv.org/abs/2605.01772" target="_blank" rel="noreferrer">2026.05</a></td>
+                <td class="score"><strong>2.1%</strong></td>
+                <td>论文长程任务</td>
+                <td>Anticipation-VLA 同表显式规划对照。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        </details>
+      </section>
+
+      <section class="chapter" aria-labelledby="rsi-泛化统计">
+        <h2 id="rsi-泛化统计">RSI 泛化统计</h2>
+        <p>同一基础操作可以出现在多个任务里。例如 LIBERO-90 和 LIBERO-10 是互不重叠的任务划分，ASPIRE 和 Skill2Real 从短程技能迁移到留出的长程组合。测试时冻结，指技能库和长期记忆可读，目标任务的试错经验无法写回。发布时间按 arXiv 首版提交月份。<a href="https://github.com/Lifelong-Robot-Learning/LIBERO" target="_blank" rel="noreferrer">LIBERO 官方划分</a></p>
+        <h3 id="未见任务与新组合">未见任务与新组合</h3>
+        <div class="table-scroll generalization" role="group" tabindex="0" aria-label="数据表，可横向滚动">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">方法</th>
+                <th scope="col" class="value">发布时间</th>
+                <th scope="col">RSI 进化内容</th>
+                <th scope="col">泛化性测试</th>
+                <th scope="col">测试类别</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><a href="https://arxiv.org/html/2607.00272" target="_blank" rel="noreferrer">ASPIRE</a></th>
+                <td class="value">2026.06</td>
+                <td><strong>可复用技能／记忆</strong><br>跨任务的修复技能库</td>
+                <td>LIBERO-90 → LIBERO-Pro Long</td>
+                <td>单任务 → 组合任务</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://arxiv.org/abs/2610.02788" target="_blank" rel="noreferrer">Skill2Real</a></th>
+                <td class="value">2026.10</td>
+                <td><strong>可复用技能／记忆</strong><br>低层可执行技能、高层组合记忆</td>
+                <td>LIBERO-90 → LIBERO-Pro Long<br>仿真技能库 → 4 项真机任务</td>
+                <td>单任务 → 组合任务<br>仿真 → 真机</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://arxiv.org/html/2611.39595v2" target="_blank" rel="noreferrer">Grounded RSI</a></th>
+                <td class="value">2026.11</td>
+                <td><strong>可复用技能／记忆</strong><br>通用操作规则与经验事实</td>
+                <td>仿真练习任务 → 留出的操作流程</td>
+                <td>多步任务 → 未见操作组合</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://arxiv.org/html/2612.03276#S4.T2" target="_blank" rel="noreferrer">EmbodiEvo</a></th>
+                <td class="value">2026.12</td>
+                <td><strong>可复用技能／记忆</strong><br>经验图谱中的操作与组合关系</td>
+                <td>基础家务任务 → 新组合任务</td>
+                <td>单任务 → 组合任务</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://arxiv.org/html/2611.18176" target="_blank" rel="noreferrer">ESI</a></th>
+                <td class="value">2026.11</td>
+                <td><strong>权重＋可复用技能／记忆</strong><br>VLA、任务指导与共享子任务接口</td>
+                <td>RoboDojo 开发任务 → 留出的解方程任务</td>
+                <td>跨任务</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://arxiv.org/html/2612.01109#S5.T3" target="_blank" rel="noreferrer">TouchMem</a></th>
+                <td class="value">2026.12</td>
+                <td><strong>可复用技能／记忆</strong><br>触觉接触记录与技能库</td>
+                <td>TouchMem-Bench → TacEx 选罐、提罐<br>同一 Isaac Lab 平台</td>
+                <td>跨任务</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://arxiv.org/html/2611.06768" target="_blank" rel="noreferrer">PyRUA-REAL</a></th>
+                <td class="value">2026.11</td>
+                <td><strong>可复用技能／记忆</strong><br>旧任务开发出的操作基元</td>
+                <td>旧技能库 → 8 个 RoboDojo 新任务</td>
+                <td>跨任务适应</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://arxiv.org/html/2610.26848" target="_blank" rel="noreferrer">PhysRSI-Eval</a></th>
+                <td class="value">2026.10</td>
+                <td><strong>可复用技能／记忆</strong><br>从其他任务汇集的工具和经验</td>
+                <td>旧任务 workspace → 3 个新任务</td>
+                <td>跨任务适应</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://arxiv.org/html/2611.22432v3" target="_blank" rel="noreferrer">JevRSI</a></th>
+                <td class="value">2026.11</td>
+                <td><strong>可复用技能／记忆</strong><br>规则、状态记忆和动作效果预测程序</td>
+                <td>BabyAI 新组合／TextCraft 更深配方<br>ALFWorld 新房间</td>
+                <td>单任务 → 组合任务<br>同任务 → 新布局<br>冻结待核实</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://arxiv.org/html/2611.40568" target="_blank" rel="noreferrer">LabApprentice</a></th>
+                <td class="value">2026.11</td>
+                <td><strong>可复用技能／记忆</strong><br>真机实验程序和测量经验</td>
+                <td>旧操作 → 新流程<br>原操作 → 新目标值或容器姿态</td>
+                <td>单任务 → 组合任务<br>同任务 → 新条件</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 id="同一任务的新条件">同一任务的新条件</h3>
+        <div class="table-scroll generalization" role="group" tabindex="0" aria-label="数据表，可横向滚动">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">方法</th>
+                <th scope="col" class="value">发布时间</th>
+                <th scope="col">RSI 进化内容</th>
+                <th scope="col">泛化性测试</th>
+                <th scope="col">测试类别</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><a href="https://arxiv.org/html/2611.34778#A7.T35" target="_blank" rel="noreferrer">X-Harness</a></th>
+                <td class="value">2026.11</td>
+                <td><strong>任务专用技能／记忆</strong><br>逐任务演化的控制代码</td>
+                <td>RoboTwin 2.0 clean → 随机场景</td>
+                <td>同任务 → 随机场景</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://arxiv.org/html/2611.41697#S4.T1" target="_blank" rel="noreferrer">WB-RSI</a></th>
+                <td class="value">2026.11</td>
+                <td><strong>任务专用技能／记忆</strong><br>箱子搬运记忆、技能程序与失败规则</td>
+                <td>仿真箱子搬运 → 留出布局和外力干扰</td>
+                <td>同任务 → 新干扰</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://arxiv.org/html/2610.23479" target="_blank" rel="noreferrer">HexaShell</a></th>
+                <td class="value">2026.10</td>
+                <td><strong>任务专用技能／记忆</strong><br>为每项任务整理的技能指导</td>
+                <td>LIBERO-Pro 开发布局 → 测试布局</td>
+                <td>同任务 → 新布局</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://arxiv.org/html/2610.02204" target="_blank" rel="noreferrer">RPG</a></th>
+                <td class="value">2026.10</td>
+                <td><strong>可复用技能／记忆</strong><br>共享提示词、工具与技能库</td>
+                <td>仿真练习 → 同任务新初始状态</td>
+                <td>同任务 → 新初始状态</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://arxiv.org/html/2611.41846v2" target="_blank" rel="noreferrer">Harness²</a></th>
+                <td class="value">2026.11</td>
+                <td><strong>权重＋任务专用技能／记忆</strong><br>逐任务控制程序、学习型技能和视觉定位器</td>
+                <td>插钥匙训练布局 → 官方布局<br>仿真 → 同任务真机</td>
+                <td>同任务 → 新布局<br>仿真 → 真机</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://arxiv.org/html/2611.32238" target="_blank" rel="noreferrer">Boundary-Aware</a></th>
+                <td class="value">2026.11</td>
+                <td><strong>权重＋任务专用技能／记忆</strong><br>VLA、逐任务探索记忆与交接规则</td>
+                <td>RoboTwin 随机场景 → 新纹理、杂物和光照</td>
+                <td>同任务 → 新场景</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://arxiv.org/html/2610.20474" target="_blank" rel="noreferrer">AdaRSI</a></th>
+                <td class="value">2026.10</td>
+                <td><strong>权重＋可复用技能／记忆</strong><br>共享经验、任务流程与专用 VLA</td>
+                <td>LIBERO-Pro 2.0 扰动开发场景 → 独立测试场景</td>
+                <td>同任务 → 新场景</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://arxiv.org/html/2611.34675" target="_blank" rel="noreferrer">RoboEvo²</a></th>
+                <td class="value">2026.11</td>
+                <td><strong>权重＋可复用技能／记忆</strong><br>VLA、技能、路由策略和长期记忆</td>
+                <td>RoboTwin 随机场景自采 → 独立随机种子</td>
+                <td>同任务 → 新种子</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://arxiv.org/html/2609.32862" target="_blank" rel="noreferrer">RoboFoundry</a></th>
+                <td class="value">2026.09</td>
+                <td><strong>任务专用技能／记忆</strong><br>真机折毛巾程序</td>
+                <td>真机折毛巾：蓝毛巾 → 绿、粉毛巾</td>
+                <td>同任务 → 新物体</td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://arxiv.org/html/2611.27689v2" target="_blank" rel="noreferrer">Embodied-Harness</a></th>
+                <td class="value">2026.11</td>
+                <td><strong>可复用技能／记忆</strong><br>跨任务操作指导，也保留逐任务反思</td>
+                <td>RoboTwin 2.0 C2R，比较第 0 轮和第 4 轮</td>
+                <td>同任务 → 随机场景<br>记忆留出待核实</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="chapter" aria-labelledby="实验设计">
+        <h2 id="实验设计">实验设计</h2>
+        <ul class="experiments">
+          <li><strong>先测冻结迁移。</strong> 用同样的执行器、观测、预算和测试回合比较 RSI 前后的 harness。覆盖同任务新初始状态、新干扰，以及留出的技能组合和任务流程。</li>
+          <li><strong>再测跨任务适应。</strong> 让带旧库和从空库开始的系统在新任务上继续学习，报告首回合成功率、首次成功所需交互次数和固定预算下的成功率。</li>
+          <li><strong>查明提升来源。</strong> 在相同测试上单独启用进化后的技能与记忆。执行器也更新时，交叉比较初始／进化 harness 和初始／进化执行器。复测已有任务，记录新技能是否引起回退。</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
