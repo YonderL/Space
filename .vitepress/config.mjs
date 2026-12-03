@@ -22,7 +22,8 @@ export default defineConfig({
         { text: 'ROS', link: '/blogs/ROS/阿克曼小车的URDF建模' },
         { text: 'C++', link: '/blogs/C++/Eigen3库' },
       ]},
-      { text: '具身 RSI', link: '/embodied-rsi.html', target: '_self' }
+      { text: '具身 RSI', link: '/embodied-rsi.html', target: '_self' },
+      { text: '研究日报', link: '/research-daily' }
     ],
 
     // sidebar: [
