@@ -73,6 +73,10 @@ description: Embodied AI, robotic perception, and generative models portfolio.
   </section>
 
   <div class="entry-grid">
+    <a href="/Space/embodied-rsi.html">
+      <strong>具身机器人评测与 RSI</strong>
+      <span>RoboTwin 2.0、VLABench 排行榜与技能泛化实验</span>
+    </a>
     <a href="/Space/blogsel.html">
       <strong>技术博客</strong>
       <span>ROS、C++、机器人系统、感知模型复现与部署笔记</span>
