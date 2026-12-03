@@ -7,7 +7,7 @@ export default defineConfig({
     math:true
   },
   base: '/Space/',
-  srcExclude: ['Essay/**', 'essaytime.md'],
+  srcExclude: ['Essay/**', 'essaytime.md', 'Publication/**', 'pubproj.md'],
   title: "YonderL(LiuYang)",
   description: "A VitePress Site",
   themeConfig: {
@@ -21,10 +21,6 @@ export default defineConfig({
       { text: 'Blogs', items: [
         { text: 'ROS', link: '/blogs/ROS/阿克曼小车的URDF建模' },
         { text: 'C++', link: '/blogs/C++/Eigen3库' },
-      ]},
-      { text: 'Pub&Proj', items: [
-        { text: 'Publication', link: '/Publication/Publication' },
-        { text: 'Project', link: '/Publication/Project' }
       ]},
       { text: '具身 RSI', link: '/embodied-rsi' }
     ],
@@ -48,7 +44,6 @@ export default defineConfig({
     sidebar: {
       '/blogs/ROS': set_sidebar('/blogs/ROS/'),
       '/blogs/C++': set_sidebar('/blogs/C++/'),
-      '/Publication/': set_sidebar('/Publication/'),
     },
     lastUpdatedText: 'Last Updated',
 
