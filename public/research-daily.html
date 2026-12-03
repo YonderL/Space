@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="4D 视觉基础模型、具身 RSI 和 Agentic WAM 的文献更新">
+  <title>研究日报 | 刘洋</title>
+  <link rel="stylesheet" href="./research-assets/embodied-rsi/page.css">
+  <style>
+    .paper-list { padding-inline-start: 1.4rem; line-height: 1.75; }
+    .paper-list li + li { margin-block-start: .75rem; }
+    .paper-list a { white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#content">跳到正文</a>
+  <header class="site-header">
+    <div class="page-width site-bar">
+      <a class="site-name" href="./" aria-label="刘洋的主页">刘洋</a>
+      <nav class="site-links" aria-label="个人站导航">
+        <a href="./">Home</a>
+        <a href="./AboutMe.html">About me</a>
+        <a href="./blogsel.html">Blogs</a>
+        <a href="./embodied-rsi.html">具身 RSI</a>
+        <a href="./research-daily.html" aria-current="page">研究日报</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content" tabindex="-1">
+    <div class="page-width hero">
+      <h1>研究日报</h1>
+      <p>追踪 <strong>4D 视觉基础模型、具身递归自改进（RSI）、Agentic World Action Models（WAM）</strong>。按北京时间每日筛查，最新一期在前。arXiv、会议论文和作者项目页用于核对结论；量子位、机器之心等用于发现线索。每条尽量提供原文和开放 PDF，不转载全文。</p>
+    </div>
+    <div class="page-width" id="daily-archive">
+      <!-- research-daily:entries -->
+      <section class="chapter" id="day-2026-12-03">
+        <h2><time datetime="2026-12-03">2026-12-03</time> · 首期（近期论文回补）</h2>
+        <h3>4D 视觉基础模型</h3>
+        <ul class="paper-list">
+          <li><strong>Fix4D: Repurposing Video Generative Priors for 4D Tracking Refinement</strong> · 11 月 30 日 · 预印本。利用视频生成先验修正已有的 4D 点轨迹，同时纠正初始 3D 位置和后续位移。作者报告同一个修正器能改善四种跟踪骨干；这是轨迹修正方法，不是从零重建模型。 <a href="https://arxiv.org/abs/2611.41273" target="_blank" rel="noopener noreferrer">论文</a> · <a href="https://arxiv.org/pdf/2611.41273" target="_blank" rel="noopener noreferrer">PDF</a></li>
+        </ul>
+        <h3>具身 RSI</h3>
+        <ul class="paper-list">
+          <li><strong>How Far Can a Robot Agent Recursively Improve Its Own Harness?</strong> · 11 月 29 日 · 预印本。让冻结权重的机器人智能体改写自身的运行规程，并区分跨任务改进与改进「如何改进」的机制。作者报告了跨任务收益，但尚未验证稳定、安全的递归收益。 <a href="https://arxiv.org/abs/2611.39595" target="_blank" rel="noopener noreferrer">论文</a> · <a href="https://arxiv.org/pdf/2611.39595" target="_blank" rel="noopener noreferrer">PDF</a></li>
+        </ul>
+        <h3>Agentic WAM</h3>
+        <ul class="paper-list">
+          <li><strong>AWAM-0: Agentic World Action Model for Embodied Intelligence</strong> · 11 月 29 日 · 预印本。推理模块产生结构化意图，世界动作模块预测行动后果并回传证据；执行时按需重新规划。它是回合内推理和行动的闭环，不等于会跨回合自改进。 <a href="https://arxiv.org/abs/2611.39553" target="_blank" rel="noopener noreferrer">论文</a> · <a href="https://arxiv.org/pdf/2611.39553" target="_blank" rel="noopener noreferrer">PDF</a></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
