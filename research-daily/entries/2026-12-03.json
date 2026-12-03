@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-03",
+  "note": "首期（近期论文回补）",
+  "papers": [
+    {
+      "id": "fix4d",
+      "topic": "vision-4d",
+      "title": "Fix4D: Repurposing Video Generative Priors for 4D Tracking Refinement",
+      "published": "2026-11-30",
+      "status": "预印本",
+      "summary": "利用视频生成先验修正已有的 4D 点轨迹，同时纠正初始 3D 位置和后续位移。作者报告同一个修正器能改善四种跟踪骨干；这是轨迹修正方法，不是从零重建模型。",
+      "tags": ["点轨迹", "视频生成先验"],
+      "url": "https://arxiv.org/abs/2611.41273",
+      "pdf": "https://arxiv.org/pdf/2611.41273"
+    },
+    {
+      "id": "grounded-rsi",
+      "topic": "embodied-rsi",
+      "title": "How Far Can a Robot Agent Recursively Improve Its Own Harness?",
+      "published": "2026-11-29",
+      "status": "预印本",
+      "summary": "让冻结权重的机器人智能体改写自身的运行规程，并区分跨任务改进与改进「如何改进」的机制。作者报告了跨任务收益，但尚未验证稳定、安全的递归收益。",
+      "tags": ["Harness", "跨任务"],
+      "url": "https://arxiv.org/abs/2611.39595",
+      "pdf": "https://arxiv.org/pdf/2611.39595"
+    },
+    {
+      "id": "awam-0",
+      "topic": "agentic-wam",
+      "title": "AWAM-0: Agentic World Action Model for Embodied Intelligence",
+      "published": "2026-11-29",
+      "status": "预印本",
+      "summary": "推理模块产生结构化意图，世界动作模块预测行动后果并回传证据。执行时按需重新规划。它是回合内推理和行动的闭环，不等于会跨回合自改进。",
+      "tags": ["世界动作模型", "在线重规划"],
+      "url": "https://arxiv.org/abs/2611.39553",
+      "pdf": "https://arxiv.org/pdf/2611.39553"
+    }
+  ]
+}

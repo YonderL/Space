@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="按日整理的 4D 视觉基础模型、具身 RSI 和 Agentic WAM 文献索引。">
+  <title>研究日报 | 刘洋</title>
+  <link rel="stylesheet" href="./research-assets/research-daily/workbench.css">
+  <script src="./research-assets/research-daily/filters.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">跳到正文</a>
+  <header class="site-header">
+    <div class="page-width site-bar">
+      <a class="site-name" href="./" aria-label="刘洋的主页">刘洋</a>
+      <nav class="site-links" aria-label="个人站导航">
+        <a href="./">Home</a>
+        <a href="./AboutMe.html">About me</a>
+        <a href="./blogsel.html">Blogs</a>
+        <a href="./embodied-rsi.html">具身 RSI</a>
+        <a href="./research-daily.html" aria-current="page">研究日报</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-width" id="content" tabindex="-1">
+    <section class="hero" aria-labelledby="daily-title">
+      <div class="hero-copy">
+        <h1 id="daily-title">研究日报</h1>
+        <p>追踪 4D 视觉基础模型、具身递归自改进（RSI）与 Agentic WAM。按北京时间归档，每条附论文原文及可获取的 PDF。</p>
+      </div>
+      <!-- latest -->
+    </section>
+
+    <section class="toolbar" aria-label="搜索与筛选" hidden>
+      <div class="toolbar-top">
+        <label class="search-field">
+          <span class="sr-only">搜索论文</span>
+          <input id="paper-query" type="search" placeholder="搜索标题、关键词或摘要" autocomplete="off">
+          <span class="search-icon" aria-hidden="true"></span>
+        </label>
+        <p id="result-count" role="status" aria-atomic="true"></p>
+      </div>
+      <div class="topic-filters" role="group" aria-label="研究方向">
+        <button type="button" data-filter="all" aria-pressed="true">全部方向</button>
+        <!-- topics -->
+      </div>
+    </section>
+
+    <div class="workspace">
+      <aside class="archive-column" aria-label="日期归档">
+        <details class="archive-panel" open>
+          <summary>日期归档</summary>
+          <nav id="date-archive" aria-label="按日期跳转">
+            <!-- archive -->
+          </nav>
+        </details>
+      </aside>
+      <div class="issue-list" id="daily-archive">
+        <section class="empty-state" id="no-results" hidden aria-labelledby="no-results-title">
+          <h2 id="no-results-title">没有匹配的论文</h2>
+          <button type="button" id="clear-filters">清除筛选</button>
+        </section>
+        <!-- issues -->
+      </div>
+    </div>
+  </main>
+</body>
+</html>

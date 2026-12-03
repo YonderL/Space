@@ -7,7 +7,7 @@ export default defineConfig({
     math:true
   },
   base: '/Space/',
-  srcExclude: ['Essay/**', 'essaytime.md', 'Publication/**', 'pubproj.md'],
+  srcExclude: ['Essay/**', 'essaytime.md', 'Publication/**', 'pubproj.md', 'research-daily/**'],
   title: "YonderL(LiuYang)",
   description: "A VitePress Site",
   themeConfig: {
