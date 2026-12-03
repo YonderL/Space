@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-02",
+  "note": "补录一期，用真实论文验证日期归档、文献卡片与筛选。",
+  "papers": [
+    {
+      "id": "self-upgrading-embodied-agents",
+      "topic": "embodied-rsi",
+      "title": "Self-Upgrading Embodied Agents",
+      "published": "2026-11-23",
+      "status": "预印本 · 12月2日修订",
+      "summary": "让智能体从自己的执行记录诊断问题，并在任务之间直接调整权重。作者报告一次被保留的修改改善了未见任务表现；环境是 ALFWorld 文本模拟，并非物理机器人实验。",
+      "tags": [
+        "跨回合自改进",
+        "权重编辑",
+        "ALFWorld"
+      ],
+      "url": "https://arxiv.org/abs/2611.31117v2",
+      "pdf": "https://arxiv.org/pdf/2611.31117v2"
+    },
+    {
+      "id": "sealedloop",
+      "topic": "embodied-rsi",
+      "title": "Keep or Roll Back? Out-of-Loop Judges for Self-Improving VLA and End-to-End Embodied Policies",
+      "published": "2026-11-25",
+      "status": "预印本",
+      "summary": "用策略无法针对性优化的独立评估器决定保留还是撤回更新，区分评估器误判与迁移到新条件时的性能落差。它提供的是评估办法，不是新的排行榜成绩。",
+      "tags": [
+        "独立评估",
+        "策略回滚",
+        "跨条件泛化"
+      ],
+      "url": "https://arxiv.org/abs/2611.33794",
+      "pdf": "https://arxiv.org/pdf/2611.33794"
+    }
+  ]
+}
