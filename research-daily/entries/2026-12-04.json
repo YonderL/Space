@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-04",
+  "note": "本期收录三篇 arXiv 预印本。检索了量子位、机器之心和减论的公开线索；微信端未能完整核实，本期以论文原文为准。",
+  "papers": [
+    {
+      "id": "4rrow-unified-reconstruction-recognition",
+      "topic": "vision-4d",
+      "title": "One 4RROW, Every Target: Unified 4D Reconstruction and Recognition",
+      "published": "2026-12-01",
+      "status": "预印本",
+      "summary": "从单目视频联合完成 4D 重建、3D 点跟踪和视频实例分割。作者在 TAPVid-3D 上报告平均 Jaccard 指标 0.225，同表 D4RT 为 0.212；但在 Sintel 上，点云重建 L1 误差为 0.962，D4RT 为 0.768。跟踪上的收益没有同步转化为该数据集上的重建收益。",
+      "tags": [
+        "4D重建",
+        "3D点跟踪",
+        "视频实例分割"
+      ],
+      "url": "https://arxiv.org/abs/2612.01686",
+      "pdf": "https://arxiv.org/pdf/2612.01686"
+    },
+    {
+      "id": "stagecraft-rehearse-before-you-act",
+      "topic": "embodied-rsi",
+      "title": "Rehearse Before You Act: Closed-Loop Scene Reconstruction for Robotic Manipulation",
+      "published": "2026-12-02",
+      "status": "预印本",
+      "summary": "重建可重置的局部仿真场景，先预演动作，失败时再修订动作或场景。候选技能经过独立复验才启用，单个回合使用固定技能库。作者报告在单布局、单种子的 RoboDojo 评测中完成 21/46 个条目，尚未单独量化技能验证能保住多少已有成功。",
+      "tags": [
+        "仿真预演",
+        "可复用技能",
+        "技能验证"
+      ],
+      "url": "https://arxiv.org/abs/2612.04330",
+      "pdf": "https://arxiv.org/pdf/2612.04330"
+    },
+    {
+      "id": "wasd-writing-agents-steer-dreams",
+      "topic": "agentic-wam",
+      "title": "WASD: Writing Agents Steer Dreams",
+      "published": "2026-12-01",
+      "status": "预印本",
+      "summary": "让推理智能体通过修改预测画面，引导冻结的世界动作模型执行与恢复。作者报告，免重训的 WASD-Zero 将 OpenWAM 在 LIBERO-Recover 的成功率从 52.2% 提到 67.0%。另一个恢复后训练版本的标准 LIBERO-Goal 成功率从 99% 降到 88%，说明恢复能力和原有能力需要分开评估。",
+      "tags": [
+        "失败恢复",
+        "世界动作模型",
+        "既有能力保留"
+      ],
+      "url": "https://arxiv.org/abs/2612.02446"
+    }
+  ]
+}
