@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-05",
+  "note": "本期从 arXiv 12 月 4 日公告批次选取四篇。另检索了量子位、机器之心和减论的公开页面及转载线索，未核实对应的微信公众号原文。未能核实 PDF 直链的条目仅保留 arXiv 原文入口。",
+  "papers": [
+    {
+      "id": "gamma-feed-forward-4d-gaussian",
+      "topic": "vision-4d",
+      "title": "GAMMA: A Feed-Forward 4D Gaussian Reconstruction Model for Novel View Synthesis of Monocular Videos",
+      "published": "2026-12-03",
+      "status": "arXiv 版本",
+      "summary": "从已知相机位姿的单目视频一次前向重建动态高斯场景，用于新视角合成。作者在 DyCheck 上报告 PSNR 16.39 dB、LPIPS 0.380；单张 A800 重建 48 帧、378×518 的片段平均约 3.5 秒。不适用于未经位姿估计的视频输入，论文也未验证机器人控制效果。",
+      "url": "https://arxiv.org/abs/2612.04905",
+      "pdf": "https://arxiv.org/pdf/2612.04905",
+      "tags": [
+        "4D高斯",
+        "动态重建",
+        "新视角合成"
+      ]
+    },
+    {
+      "id": "snowball-robots-should-not-start-over",
+      "topic": "embodied-rsi",
+      "title": "Robots Should Not Start Over",
+      "published": "2026-12-03",
+      "status": "预印本",
+      "summary": "把机器人过去的执行记录整理成带适用条件和证据的经验，供冻结的视觉语言模型调用。RoboDojo 四项任务、三个种子的同设置对照中，固定经验库将任务平均成功率从 27.3% 提至 35.5%（合计从 133/480 到 171/480）；未报告逐回合救回和退化数，无法据此判断保住了多少原有成功。",
+      "url": "https://arxiv.org/abs/2612.05284",
+      "tags": [
+        "经验复用",
+        "冻结模型",
+        "成功保留"
+      ]
+    },
+    {
+      "id": "loopengine-recursive-post-training",
+      "topic": "embodied-rsi",
+      "title": "LoopEngine: Recursive Self-Improvement of Generalist Robot Policies from Deployment Rollouts",
+      "published": "2026-12-03",
+      "status": "预印本",
+      "summary": "用部署回合的二元成败反馈反复更新策略：模仿成功回合，并用组内及跨轮对照从失败回合学习。在 LIBERO 上，作者报告 π₀.₅ 从监督微调的 95.6% 提至 99.7%，只用成功回合的对照为 98.8%。这是更新权重的后训练；其 RoboTwin 实验也采集了随机场景训练数据，不能算严格的 Clean→Random。",
+      "url": "https://arxiv.org/abs/2612.06147",
+      "tags": [
+        "递归后训练",
+        "失败回合",
+        "LIBERO"
+      ]
+    },
+    {
+      "id": "handoffselect-world-model-skill-selection",
+      "topic": "agentic-wam",
+      "title": "HandoffSelect: External Skill Retrieval and World-Model-Guided Selection for Robotic Manipulation",
+      "published": "2026-12-03",
+      "status": "预印本",
+      "summary": "智能体用动作条件世界模型预演候选抓取，检查能否顺利衔接放置；证据不清时保留原选择或请求另一视角。作者在一个 RoboDojo 仿真任务的 10 个布局上报告平均 60.5 分；外部基线的观测、布局、种子和步数预算未对齐，尚未验证预演能端到端保住多少原有成功。",
+      "url": "https://arxiv.org/abs/2612.05107",
+      "pdf": "https://arxiv.org/pdf/2612.05107",
+      "tags": [
+        "技能选择",
+        "世界模型预演",
+        "配对评测"
+      ]
+    }
+  ]
+}
