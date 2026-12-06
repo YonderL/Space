@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-06",
+  "note": "arXiv 周日无例行新批次，本期补收此前未入档的工作。分别检索了量子位、机器之心和减论的公众号公开线索及官网，未核实可直接引用的微信原文；Apexio 由量子位官网报道发现，以项目原文核对。",
+  "papers": [
+    {
+      "id": "4danything-object-reconstruction",
+      "topic": "vision-4d",
+      "title": "4DAnything: Generalizable Feed-Forward 4D Reconstruction In-The-Wild",
+      "published": "2026-12-01",
+      "status": "arXiv 预印本 · v2",
+      "summary": "从单目视频重建动态物体，用跨帧共享的高斯表示建模外观和运动。作者在 Motion-80 报告 F-score 为 0.316，Mesh4D 为 0.302；该基准的输入点图和掩码由真实标注资产渲染，不能把这组分数当作无标注视频的表现。",
+      "url": "https://arxiv.org/abs/2612.02443v2",
+      "pdf": "https://arxiv.org/pdf/2612.02443v2",
+      "tags": [
+        "单目视频",
+        "物体级 4D 重建",
+        "高斯表示",
+        "Motion-80"
+      ]
+    },
+    {
+      "id": "sip-self-imagination-post-training",
+      "topic": "embodied-rsi",
+      "title": "Aligning Imagination to Action: Self-Imagination Post-Training for World Action Models",
+      "published": "2026-12-03",
+      "status": "arXiv 预印本",
+      "summary": "固定动作解码器，把成功回合中模型自己预测的未来用于后训练。RoboTwin 2.0 上，InternW0 仅用干净场景回合训练时，随机化场景成功率由 66.72% 升至 67.82%；真机实验中，两个始终没有成功回合的任务仍未解决。",
+      "url": "https://arxiv.org/abs/2612.06153",
+      "pdf": "https://arxiv.org/pdf/2612.06153",
+      "tags": [
+        "WAM",
+        "回合反馈",
+        "迭代后训练",
+        "RoboTwin 2.0"
+      ]
+    },
+    {
+      "id": "wait-vla-failure-prediction",
+      "topic": "embodied-rsi",
+      "title": "Introspective Features for Failure Prediction in Vision-Language-Action Models",
+      "published": "2026-12-03",
+      "status": "arXiv 预印本 · 失败预警相关工作",
+      "summary": "用视觉语言动作策略的内部信号和动作变化预测回合失败。在按任务划分的 LIBERO 实验中，阈值以校准集回合误报率 10% 为目标；三种策略中被正确检出的失败回合，平均在进度 13.0%–13.6% 时首次报警。论文未测试报警触发恢复后能否提高任务成功率。",
+      "url": "https://arxiv.org/abs/2612.06308",
+      "pdf": "https://arxiv.org/pdf/2612.06308",
+      "tags": [
+        "VLA",
+        "失败预警",
+        "LIBERO",
+        "按任务划分"
+      ]
+    },
+    {
+      "id": "apexio-event-triggered-cognition",
+      "topic": "agentic-wam",
+      "title": "Apexio: Always-On Perceptual Embodied X-agent for Interactive Operations",
+      "published": "2026-12-03",
+      "status": "官方项目 · 团队报告",
+      "summary": "用动作后果预测与执行反馈按需唤醒慢速规划。团队报告四轮真机任务成功率为 95%；与每 5 秒固定轮询相比，慢速规划模块每分钟的输入 token 约少 74%。后者不等同于总计算成本的降幅，也不代表比固定轮询更成功。",
+      "url": "https://github.com/Tencent-Hunyuan/Hy-Embodied-Apexio-1.0#results",
+      "tags": [
+        "事件触发",
+        "快慢系统",
+        "动作后果预测",
+        "真机"
+      ]
+    }
+  ]
+}
