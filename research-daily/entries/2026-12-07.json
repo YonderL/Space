@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-07",
+  "note": "截至本次检索，arXiv 的 cs.CV、cs.RO 和 cs.AI 新文列表仍显示 12 月 4 日批次；本期补收此前未入档的预印本。分别检索了量子位、机器之心和减论的公众号公开线索及官网，未核实可引用的微信原文。",
+  "papers": [
+    {
+      "id": "anyspacetime-irregular-view-synthesis",
+      "topic": "vision-4d",
+      "title": "AnySpaceTime: Feed-Forward Spacetime Novel View Synthesis from Arbitrary Observations",
+      "published": "2026-12-03",
+      "status": "arXiv 预印本",
+      "summary": "用同一模型从单目、同步多视角或异步多视角的观测合成指定时刻和视角的图像。它在静态模型的潜表示上加入轻量运动分支，仅以 RGB 图像训练，不需要深度或光流标注；但推理仍以已知相机位姿和时间戳为输入，主要验证的是新视角合成，不是可直接用于机器人控制的三维轨迹。",
+      "url": "https://arxiv.org/abs/2612.04781",
+      "tags": [
+        "时空新视角合成",
+        "异步多视角",
+        "潜空间运动"
+      ]
+    },
+    {
+      "id": "revise-corrective-visual-supervision",
+      "topic": "embodied-rsi",
+      "title": "ReViSE: From Expert Intervention to Corrective Visual Supervision for Iterative Policy Improvement",
+      "published": "2026-12-01",
+      "status": "arXiv 预印本",
+      "summary": "把失败回合转成纠错视觉问答，并与成功回合及重标指令的失败回合一起训练策略。作者报告，Qwen3.5-VLA 三轮后在 LIBERO-PRO 任务扰动测试中，同等采集预算下比 PLD 高 8.40 个百分点。方法引入额外的纠错监督，这组结果不代表策略仅凭自身执行反馈即可取得同样提升。",
+      "url": "https://arxiv.org/abs/2612.01887",
+      "pdf": "https://arxiv.org/pdf/2612.01887",
+      "tags": [
+        "失败回合",
+        "视觉纠错",
+        "循环后训练",
+        "LIBERO-PRO"
+      ]
+    },
+    {
+      "id": "insync-turn-level-planner-training",
+      "topic": "agentic-wam",
+      "title": "InSync: Aligning System 1 and System 2 in Agentic Robotics via Reinforcement Learning",
+      "published": "2026-12-01",
+      "status": "arXiv 预印本",
+      "summary": "冻结底层控制策略，用世界状态验证器在训练时判断计划是否考虑预期变化、下一步是否根据实际执行结果调整。在 RoboLab-120 的模糊指令子集上，搭配 Cosmos3 的成功率为 40.8%，其原生推理器和 GRPO 分别为 28.6% 和 34.2%。训练更新的是上层规划器，不是底层 WAM。",
+      "url": "https://arxiv.org/abs/2612.04415",
+      "tags": [
+        "分层规划",
+        "执行反馈",
+        "强化学习",
+        "Cosmos3"
+      ]
+    }
+  ]
+}
