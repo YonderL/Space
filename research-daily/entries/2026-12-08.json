@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-08",
+  "note": "本期以 arXiv 12 月 7 日公告批次为主，补收未入档的 RoboIntervene。分别检索了量子位、机器之心和减论的公众号公开线索及官网，未核实可引用的微信原文。",
+  "papers": [
+    {
+      "id": "ani4d-skeletal-mesh-reconstruction",
+      "topic": "vision-4d",
+      "title": "Ani4D: Animatable 4D Mesh Reconstruction from Monocular Video",
+      "published": "2026-12-03",
+      "status": "arXiv 预印本",
+      "summary": "从单目视频估计跨帧几何与骨架关节变换，生成可重新驱动的动态网格。作者在 AniBench 和 MeshBench 评估形状及运动，重点是保持刚性部件结构。固定骨长和骨架蒙皮难以表达伸缩或心脏跳动一类连续非刚性形变。",
+      "url": "https://arxiv.org/abs/2612.06393",
+      "tags": [
+        "单目视频",
+        "骨骼动画",
+        "4D 网格",
+        "部件刚性"
+      ]
+    },
+    {
+      "id": "aopsi-assisted-on-policy-wam",
+      "topic": "embodied-rsi",
+      "title": "AOPSI: Assisted On-Policy Self-Improvement for World Action Models",
+      "published": "2026-12-04",
+      "status": "arXiv 预印本",
+      "summary": "用当前 WAM 收集成功轨迹来迭代训练。初次失败时，训练仿真器用场景图诊断，并通过重置和调整机械臂位置等方式辅助重试；推理时关闭辅助。无需人类或教师模型提供新动作标签，不等于不依赖仿真器状态和规则。",
+      "url": "https://arxiv.org/abs/2612.07980",
+      "tags": [
+        "迭代后训练",
+        "WAM",
+        "仿真辅助",
+        "RoboCasa"
+      ]
+    },
+    {
+      "id": "robointervene-preservation-and-recovery",
+      "topic": "embodied-rsi",
+      "title": "RoboIntervene: A Dataset for Learning When to Step In and How to Recover Robot Policy Execution",
+      "published": "2026-12-03",
+      "status": "arXiv 预印本 · 回合内干预相关工作",
+      "summary": "监控器发现问题时交给纠正器处理，再把控制权交还冻结策略。在配对的 LIBERO-PRO 场景中，报告保留原成功回合的 97.66%，救回原失败回合的 30.30%。两者分母不同，且衡量的是在线纠错，不是跨回合更新策略。",
+      "url": "https://arxiv.org/abs/2612.05133",
+      "pdf": "https://arxiv.org/pdf/2612.05133",
+      "tags": [
+        "在线纠错",
+        "配对评估",
+        "成功保留",
+        "失败恢复"
+      ]
+    },
+    {
+      "id": "tripwire-programmed-interrupts",
+      "topic": "agentic-wam",
+      "title": "Tripwire: Robot Agents that Program Their Own Interrupts under Human Disturbance",
+      "published": "2026-11-20",
+      "status": "arXiv 预印本 · v3（12 月 3 日修订）",
+      "summary": "让上层代理在底层 VLA 或 WAM 调用期间用并行监控决定何时中断、重新规划。本版在 RoboHD 报告，使用 Xiaomi-Robotics-1 时，可解子集的无接触比例由 61.3% 升至 81.3%，全部扰动场景任务成功率由 31.0% 升至 38.7%。这两个指标分母不同，也不是 WAM 单独的提升。",
+      "url": "https://arxiv.org/abs/2611.27182v3",
+      "pdf": "https://arxiv.org/pdf/2611.27182v3",
+      "tags": [
+        "事件触发",
+        "并行监控",
+        "代理式规划",
+        "RoboHD"
+      ]
+    }
+  ]
+}
