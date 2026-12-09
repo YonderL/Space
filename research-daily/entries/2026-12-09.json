@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-09",
+  "note": "本期查阅 arXiv 近期公告，并分别检索量子位、机器之心、减论的公开微信文章及官网线索。未核实与本期入选文献对应的公众号原文，不代表覆盖了公众号全部更新。论文日期按 arXiv 首次提交记录；DELPHI 首次提交在 10 月，近期才见于 12 月 8 日公告。",
+  "papers": [
+    {
+      "id": "r2si-recursive-robot-self-improvement",
+      "topic": "embodied-rsi",
+      "title": "R²SI: Recursive Robot Self-Improvement for Generalizable Embodied Agents",
+      "published": "2026-12-07",
+      "status": "arXiv 预印本 · v1",
+      "summary": "固定推理与策略模型权重，根据已完成回合修订共享指令、工具和执行设置。RoboDojo 开发里程碑的 Score 从 56.69 升至 70.85，最终成功率为 63.13%；推理调度也有变化，不能把增益归因于工具改动。表 3 中，移除操作指导后总分从 68.09 微升至 68.11，却掩盖了 Open 下降 17.29 分、Precision 上升 17.08 分。这是类别均值变化，不是逐回合的成功保留率。",
+      "url": "https://arxiv.org/abs/2612.11024",
+      "pdf": "https://arxiv.org/pdf/2612.11024",
+      "tags": [
+        "RoboDojo",
+        "跨回合改进",
+        "技能与工具",
+        "分组退化"
+      ]
+    },
+    {
+      "id": "jev-wam-closed-loop-demo-selection",
+      "topic": "agentic-wam",
+      "title": "JEV-WAM: In-Context Learning from Human Ego Demonstrations",
+      "published": "2026-12-05",
+      "status": "arXiv 预印本 · v1",
+      "summary": "把人手与机器人示范编码成事件片段，由视觉语言模型根据执行进度重选下一片段，再交给世界动作模型预测和执行。RoboTwin 2.0 表 4 固定片段条件 WAM，顺序规则换成闭环选择后，未见场景成功率从 51.8% 升至 63.1%，七项留出任务从 25.4% 升至 36.4%。这是任务内的闭环选择，选择器经过训练，不是跨回合自改进。",
+      "url": "https://arxiv.org/abs/2612.09104",
+      "tags": [
+        "RoboTwin 2.0",
+        "上下文模仿",
+        "示范片段选择",
+        "闭环执行"
+      ]
+    },
+    {
+      "id": "delphi-adyton-dense-4d-motion",
+      "topic": "vision-4d",
+      "title": "Beyond the Visible: Learning Dense 4D Motion in Contact-Rich Deformable Worlds",
+      "published": "2026-10-01",
+      "status": "arXiv 预印本 · 12 月 8 日公告",
+      "summary": "用合成物理数据训练 DELPHI，预测可见表面与遮挡区域的三维位移。表 2 中，模拟全体积位移误差为 1.92 cm，次优报告值为 4.11 cm；只看可见表面时却是 1.78 cm，高于 Sonata 的 1.52 cm。部分基线对不可见点填零位移；全体积对比反映的是该模拟协议下的推断表现，不是对真实遮挡区域或接触的独立验证。",
+      "url": "https://arxiv.org/abs/2612.08018",
+      "pdf": "https://arxiv.org/pdf/2612.08018",
+      "tags": [
+        "4D 位移",
+        "形变",
+        "遮挡",
+        "物理仿真"
+      ]
+    }
+  ]
+}
