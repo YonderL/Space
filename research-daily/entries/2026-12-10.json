@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-10",
+  "note": "本期主要收录 arXiv 12 月 9 日公布批次，论文日期按 arXiv 首次提交填写。检索了量子位、机器之心、减论的公开公众号结果及可访问的官网，未核实到可收录的微信公众号原文；ABot-World-0.5 由减论官网热点发现，链接指向论文原文。",
+  "papers": [
+    {
+      "id": "robota-rsi-harness-consolidation",
+      "topic": "embodied-rsi",
+      "title": "Robota-RSI: Toward Unified Harness Pre-Training, Consolidation, and Post-Training for Robot-Use Agents",
+      "published": "2026-12-08",
+      "status": "arXiv 预印本",
+      "summary": "把常用操作整合为带检查和恢复的可调用技能，模型权重不变。340 个配对开发回合中，成功率从 38.5% 升至 49.4%：救回 67 个失败，也丢掉 30 个原有成功，保留率为 77.1%（101/131）。1.49 倍提速仅统计两版都成功的 101 个回合；该比较使用开发阶段见过的布局，服务和终止流程也有变化。",
+      "url": "https://arxiv.org/abs/2612.13193",
+      "tags": [
+        "RoboDojo",
+        "技能整合",
+        "配对评测",
+        "成功保留"
+      ]
+    },
+    {
+      "id": "truth-from-dreams-dynamic-gaussian",
+      "topic": "vision-4d",
+      "title": "Truth from Dreams: Reconciling Generated and Real Views for Monocular Dynamic Gaussian Splatting",
+      "published": "2026-12-08",
+      "status": "arXiv 预印本",
+      "summary": "把通过几何一致性筛选的生成视频作为伪观测，辅助单目动态高斯重建；对真实输入视图单独建模可见性，以减轻冲突。在 DyCheck 上，MoSca 的整图 PSNR 从 16.93 升至 17.87 dB，共视区域从 19.22 升至 19.63 dB。这些指标衡量新视角渲染质量，不等于验证遮挡区域的真实几何或运动。",
+      "url": "https://arxiv.org/abs/2612.12859",
+      "tags": [
+        "动态高斯",
+        "单目重建",
+        "生成伪观测",
+        "DyCheck"
+      ]
+    },
+    {
+      "id": "coevo-dagger-agent-teacher-student",
+      "topic": "embodied-rsi",
+      "title": "CoEvoDAgger: A Self-Improving Agentic DAgger Framework for Robot Manipulation",
+      "published": "2026-12-08",
+      "status": "arXiv 预印本",
+      "summary": "教师从同一仿真快照对比成功与失败的恢复尝试，更新可复用技能；学生用核验过的轨迹微调，评测时不依赖教师。在 RoboCasa365 上，两轮后八个目标任务在留出厨房的平均成功率提高 10.8 个百分点至 45.3%。另外四项未用于训练的保留任务平均也有提升，但不能据此推断每个旧成功回合都被保留。",
+      "url": "https://arxiv.org/abs/2612.13474",
+      "pdf": "https://arxiv.org/pdf/2612.13474",
+      "tags": [
+        "DAgger",
+        "教师技能",
+        "策略微调",
+        "保留任务"
+      ]
+    },
+    {
+      "id": "abot-world-physics-prompt-validation",
+      "topic": "agentic-wam",
+      "title": "ABot-World-0.5: Reliable Physical Intelligence via Scaling",
+      "published": "2026-12-03",
+      "status": "arXiv 预印本 v2 · 世界模型相关",
+      "summary": "交互视频世界模型分别用生成失败指导数据续训、用匹配输入和种子验收提示规则；规则在上线推理时固定。训练样本从 15 万增至 120 万时，Halo-30B 的视频物理评分从 41.50 升至 84.32（319 个测试案例）；这不是机器人成功率，也没有单独量化提示规则的贡献。",
+      "url": "https://arxiv.org/abs/2612.05986",
+      "pdf": "https://arxiv.org/pdf/2612.05986v2",
+      "tags": [
+        "减论官网线索",
+        "交互视频",
+        "提示规则验收",
+        "物理一致性"
+      ]
+    }
+  ]
+}
