@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-11",
+  "note": "本期收录 arXiv 12 月 10 日新刊列表中的三篇论文，卡片日期为论文首发日期。分别检索了量子位、机器之心、减论的公开微信文章，并查阅其公开网站；未核实到与本期条目对应的公众号原文。",
+  "papers": [
+    {
+      "id": "aion-2612-15409",
+      "topic": "vision-4d",
+      "title": "Aion: Unified 4D Reconstruction, Tracking, and Forecasting in Continuous Time",
+      "published": "2026-12-09",
+      "status": "arXiv 预印本",
+      "summary": "用带时间戳的 RGB 统一处理观测帧追踪、帧间重建和未来 3D 轨迹预测。只看前 1.5 秒、预测后 1.5 秒时，三个子集的终点误差相对各自最强基线平均下降约 29%；ADT 上相对静止基线仅从 49.3 cm 降到 46.1 cm。帧间补轨迹不是预测未来，两者应分开评估。",
+      "url": "https://arxiv.org/abs/2612.15409v1",
+      "pdf": "https://arxiv.org/pdf/2612.15409v1",
+      "tags": [
+        "连续时间",
+        "4D 重建",
+        "3D 点追踪",
+        "轨迹预测"
+      ]
+    },
+    {
+      "id": "robot-daily-exam-2612-15352",
+      "topic": "embodied-rsi",
+      "title": "Robot Daily Exam: Benchmarking Self-Improving Robot-Use Agents in Daily Work",
+      "published": "2026-12-09",
+      "status": "arXiv 预印本 · 仿真基准",
+      "summary": "在六个 3D 仿真工作场景中连续运行十天，允许智能体保留并修改笔记和控制代码。餐厅和超市的导航模式消融中，相比每晚清空工作区，保留工作区让 Astra 和 DeepSeek Flash 的平均分分别提高 2.7% 和 13.2%（作者报告值，限这两个场景和模型）。模拟用户的对话判定会高估完成度，正式评分以仿真状态为准。",
+      "url": "https://arxiv.org/abs/2612.15352v1",
+      "pdf": "https://arxiv.org/pdf/2612.15352v1",
+      "tags": [
+        "跨日记忆",
+        "控制代码复用",
+        "仿真状态验证",
+        "消融实验"
+      ]
+    },
+    {
+      "id": "dejaworld-2612-15199",
+      "topic": "agentic-wam",
+      "title": "DejaWorld: Scaling Action-Conditioned World Models through In-Context Dynamics Grounding",
+      "published": "2026-12-09",
+      "status": "arXiv 预印本",
+      "summary": "从累积的视频与动作片段中检索证据，预演候选计划，不更新模型参数。相同 70 个 LIBERO 仿真回合中，无预演成功率 43%，固定权重检索 50%，学习式检索 51%；在 25 回合子集上，学习式检索反而落后（48% 对 56%）。独立的抓取诊断中，53 次仿真抓空有 6 次在预测视频中看起来像成功拿起；预演画面不能直接当作接触验证。",
+      "url": "https://arxiv.org/abs/2612.15199v1",
+      "pdf": "https://arxiv.org/pdf/2612.15199v1",
+      "tags": [
+        "动作预演",
+        "视频检索",
+        "LIBERO",
+        "抓取失败诊断"
+      ]
+    }
+  ]
+}
