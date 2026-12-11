@@ -49,6 +49,39 @@
         "LIBERO",
         "抓取失败诊断"
       ]
+    },
+    {
+      "id": "fast-rua-2612-06021",
+      "topic": "embodied-rsi",
+      "title": "Fast-RUA: Post-Training a Real-Time Robot-Use Agent",
+      "published": "2026-12-03",
+      "status": "arXiv 预印本 v3 · 机器人智能体后训练",
+      "summary": "用 3D 感知与控制工具处理几何和运动学，先用简短专家轨迹做监督微调，再在仿真中做在线强化学习。作者在五项未见过的 Franka 真机任务上报告 35/50 成功，同样接入工具框架的基座模型为 9/50。亚秒级指单轮决策，不是整项任务耗时；这项工作不是部署时递归自改进。",
+      "url": "https://arxiv.org/abs/2612.06021v3",
+      "tags": [
+        "机器人智能体",
+        "3D 工具框架",
+        "SFT",
+        "在线强化学习",
+        "真机迁移"
+      ]
+    },
+    {
+      "id": "pear-2611-18562",
+      "topic": "embodied-rsi",
+      "title": "Training Reasoning Models in Simulation to Natively Use Real Robots (PEAR)",
+      "published": "2026-11-13",
+      "status": "arXiv 预印本 v2 · 机器人智能体后训练",
+      "summary": "PEAR 从开放权重推理模型出发，不用专家示范，在仿真里仅凭任务成败奖励训练模型逐轮输出末端执行器位姿，不依赖额外感知工具或技能库。作者报告 LIBERO 成功率从 1.6% 升到 74.4%，以及从仿真迁移到真实双臂机器人后 60% 的试验成功率。其动作接口、训练流程及真机任务与 Fast-RUA 有别，不能把两篇真机成功率直接排名。",
+      "url": "https://arxiv.org/abs/2611.18562v2",
+      "pdf": "https://arxiv.org/pdf/2611.18562v2",
+      "tags": [
+        "PEAR",
+        "强化学习后训练",
+        "末端位姿",
+        "LIBERO",
+        "仿真到真机"
+      ]
     }
   ]
 }
