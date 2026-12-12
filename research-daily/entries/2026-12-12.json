@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-12",
+  "note": "本期含 arXiv 新刊与补收论文。榜单线索来自量子位官网：https://www.qbitai.com/2026/12/516244.html，分数以维护方记录为准。已分别检索量子位、机器之心、减论的公开微信文章与官网，未核实到本期条目对应的公众号原文。",
+  "papers": [
+    {
+      "id": "spartrack3d-2612-01257",
+      "topic": "vision-4d",
+      "title": "SparTrack3D: Spatial Attention Distributions for Robust Tracking in 3D",
+      "published": "2026-12-01",
+      "status": "arXiv 预印本 · 补收",
+      "summary": "把查询点对邻域的空间注意力用于遮挡时的 3D 点追踪。仅使用 Kubric 训练数据的版本与 TAPIP3D 相比，在 BEHAVIOR-1K 的遮挡点 AJ 指标上，使用真值几何为 14.9 对 9.4，使用估计几何为 5.9 对 3.8。完整模型还用了额外领域训练数据，不能把更高分数归因于追踪器本身。",
+      "url": "https://arxiv.org/abs/2612.01257v1",
+      "tags": [
+        "3D 点追踪",
+        "遮挡",
+        "几何估计",
+        "BEHAVIOR-1K"
+      ]
+    },
+    {
+      "id": "poliact-ca1-robomme-plus",
+      "topic": "embodied-rsi",
+      "title": "PoliAct-CA1：RoboMME-Plus Agentic / Hybrid 榜单更新",
+      "published": "2026-12-09",
+      "status": "榜单更新 · 量子位官网线索",
+      "summary": "提交方 394/800、榜单维护方复跑约 50.38%，平均 49.81%。开发使用公开示范和 145 次仿真启动（每任务最多 10 次）；测试使用留出的初始状态，固定任务程序，部分任务仍需调用模型，回合之间不延续学习。一律按计划测试数计分，不因部分回合没有结果而缩小分母。不是零样本，也不是跨回合自改进的验证。",
+      "url": "https://github.com/RoboMME/robomme_benchmark/pull/30#issuecomment-7520766324",
+      "tags": [
+        "RoboMME-Plus",
+        "Agentic / Hybrid",
+        "开发预算",
+        "仿真"
+      ]
+    },
+    {
+      "id": "continual-wam-forgetting-2612-13298",
+      "topic": "agentic-wam",
+      "title": "What Do Continual World Action Models Actually Forget?",
+      "published": "2026-12-08",
+      "status": "arXiv 预印本 · 持续学习",
+      "summary": "对比世界动作模型自带动作头与读取预测画面的冻结逆动力学模型。LIBERO 第四阶段，逆动力学在 Goal 为 58.0%，高于原动作头的 30.2%；在 Object 则为 45.2%，低于 61.4%。这里评的是截至该阶段所有见过的任务，不是逐回合配对的旧技能保留率。",
+      "url": "https://arxiv.org/abs/2612.13298v1",
+      "pdf": "https://arxiv.org/pdf/2612.13298v1",
+      "tags": [
+        "持续学习",
+        "动作头",
+        "逆动力学",
+        "LIBERO"
+      ]
+    },
+    {
+      "id": "live-imitation-2612-16126",
+      "topic": "embodied-rsi",
+      "title": "Live Imitation: Robot Learning in Minutes",
+      "published": "2026-12-10",
+      "status": "arXiv 预印本 · 人在环在线学习",
+      "summary": "操作者纠正真机动作时，策略持续吸收新样本并更新权重。在剪纸、倒酒两项双臂任务的等样本量对照中，持续更新均达 100%；交替采集与重训分别为 69% 和 75%，而持续更新约用一半学习时间。这是两项人类指导下的任务内对照，不是自主改写技能或跨任务迁移。",
+      "url": "https://arxiv.org/abs/2612.16126v1",
+      "pdf": "https://arxiv.org/pdf/2612.16126v1",
+      "tags": [
+        "在线模仿学习",
+        "人类纠正",
+        "双臂操作",
+        "等样本量对照"
+      ]
+    }
+  ]
+}
