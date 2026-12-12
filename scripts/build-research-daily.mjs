@@ -7,6 +7,7 @@ const topics = new Map([
   ['vision-4d', '4D 视觉基础模型'],
   ['embodied-rsi', '具身 RSI'],
   ['agentic-wam', 'Agentic WAM'],
+  ['robot-use-agent', 'RUA（Robot-Use Agent）'],
 ]);
 const datePattern = /^\d{4}-\d{2}-\d{2}$/;
 const symbols = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
