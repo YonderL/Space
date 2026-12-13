@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-13",
+  "note": "本期主要来自 arXiv 12 月 11 日新刊，补收一篇执行框架迭代研究；卡片日期为论文首发日期。已分别检索量子位、机器之心、减论的公开微信文章及官网，未能核实与本期条目对应的公众号原文。",
+  "papers": [
+    {
+      "id": "pyrua-coder-2612-17172",
+      "topic": "robot-use-agent",
+      "title": "PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent",
+      "published": "2026-12-10",
+      "status": "arXiv 预印本 · 机器人智能体后训练",
+      "summary": "将 Python 动作代码与简短观察注释放在同一输出中。同用 2,048 条示范及相同 Python 语句做监督微调，保留注释使未见过的 RoboTwin 2.0 仿真成功率从 42.0% 升到 48.6%，重复同一代码的回合比例从 12.7% 降到 0.4%。这是训练消融，不是部署时自改进，也不等于真机成功率。",
+      "url": "https://arxiv.org/abs/2612.17172v1",
+      "pdf": "https://arxiv.org/pdf/2612.17172v1",
+      "tags": [
+        "RUA",
+        "可执行代码",
+        "SFT",
+        "RoboTwin 2.0",
+        "PEAR"
+      ]
+    },
+    {
+      "id": "dwell3r-2612-17158",
+      "topic": "vision-4d",
+      "title": "Dwell3R: Streaming 4D Human-Scene Reconstruction with Persistent Spatiotemporal Memory",
+      "published": "2026-12-10",
+      "status": "arXiv 预印本",
+      "summary": "用单目 RGB 历史帧维护人体与场景两套记忆，在当前画面遮挡时仍可查询先前看到的表面。在 HSI-Hard 的 4 cm 接触判定下，完整模型接触 F1 为 0.4172，移除两套记忆后为 0.3202。该基准以真实动作重渲染来控制遮挡与截断，接触指标检验几何接近，不验证接触力。",
+      "url": "https://arxiv.org/abs/2612.17158v1",
+      "pdf": "https://arxiv.org/pdf/2612.17158v1",
+      "tags": [
+        "流式 4D 重建",
+        "人体场景交互",
+        "遮挡",
+        "时空记忆"
+      ]
+    },
+    {
+      "id": "wm4vla-2612-17132",
+      "topic": "agentic-wam",
+      "title": "Real-Time VLAs with World Model Foresight",
+      "published": "2026-12-10",
+      "status": "arXiv 预印本 · 动作闭环",
+      "summary": "机器人执行当前动作时，世界模型用已确定的动作预测下一段起点的画面，VLA 再据此规划。作者在 Franka 动态传送带抓取中报告 31/50 成功，RTC 为 26/50；31.3 ms 是单张 RTX 4090 上图像到图像的预测延迟，不是整条控制链或任务耗时。真机对照仅覆盖这一项任务。",
+      "url": "https://arxiv.org/abs/2612.17132v1",
+      "pdf": "https://arxiv.org/pdf/2612.17132v1",
+      "tags": [
+        "世界预测",
+        "动作闭环",
+        "异步推理",
+        "真机抓取"
+      ]
+    },
+    {
+      "id": "e2rua-2612-10501",
+      "topic": "embodied-rsi",
+      "title": "e²RUA: Evaluating and Evolving Vision-Language Robot-Use Agents",
+      "published": "2026-12-07",
+      "status": "arXiv 预印本 · 补收",
+      "summary": "固定执行模型，只由评估智能体在轮次之间修订共享执行框架。GPT-6.1 Sol 的 H4 通过静态、离线和冒烟检查，正式仿真却从 H3 的 15/100 降到 6/100；退回 H3 分支后形成的 H5 达 19/100。最终冻结框架在另留的 25 个案例上也有净提升，但仍属同一仿真基准，不是真机迁移。",
+      "url": "https://arxiv.org/abs/2612.10501v1",
+      "pdf": "https://arxiv.org/pdf/2612.10501v1",
+      "tags": [
+        "执行框架迭代",
+        "回归检查",
+        "固定执行器",
+        "留出任务",
+        "RUA"
+      ]
+    }
+  ]
+}
