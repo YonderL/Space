@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-14",
+  "note": "本期收录近期论文及一篇 12 月修订版；卡片日期为首次提交日期。已分别检索量子位、机器之心、减论的公开微信文章与官网，未能核实与本期条目对应的公众号原文。",
+  "papers": [
+    {
+      "id": "unified-rua-2612-16356",
+      "topic": "robot-use-agent",
+      "title": "Unified-RUA: Unifying Multimodal Reasoning and Continuous Trajectory Generation in a Robot-Use Agent",
+      "published": "2026-12-10",
+      "status": "arXiv 预印本 · 仿真评测",
+      "summary": "同一个视觉语言模型既能调用工具，也能直接输出连续动作块。离线监督微调后，4B 模型在 2,000 个 LIBERO 仿真回合中成功率为 95.4%；单张 RTX PRO 6000 上平均每块推理 204.2 ms，每块覆盖 0.40 s 的控制动作。这里的 20 Hz 是动作播放频率，不是模型每秒推理 20 次；回合内纠错也不等于跨回合自改进。",
+      "url": "https://arxiv.org/abs/2612.16356v1",
+      "pdf": "https://arxiv.org/pdf/2612.16356v1",
+      "tags": [
+        "RUA",
+        "连续轨迹",
+        "工具调用",
+        "离线 SFT",
+        "LIBERO"
+      ]
+    },
+    {
+      "id": "sted-2612-12927",
+      "topic": "embodied-rsi",
+      "title": "Structured Experience Distillation for VLA Self-Improvement",
+      "published": "2026-12-08",
+      "status": "arXiv 预印本 · 补收",
+      "summary": "在仿真中从同一状态尝试不同动作，把成功分支与动作间的相对价值蒸馏进策略。RoboTwin 两轮后直接执行成功率从 66.06% 到 74.14%，等交互预算的独立采样对照为 63.33%。两组分别从各自的仿真权重出发、用同 463 条真机示范适配，六项任务合计从 69/180 到 104/180；搜索发生在仿真中，不是真机在线自改进。",
+      "url": "https://arxiv.org/abs/2612.12927v1",
+      "pdf": "https://arxiv.org/pdf/2612.12927v1",
+      "tags": [
+        "经验蒸馏",
+        "树搜索",
+        "等交互预算",
+        "RoboTwin",
+        "真机评测"
+      ]
+    },
+    {
+      "id": "iggt4d-2607-19228",
+      "topic": "vision-4d",
+      "title": "IGGT4D: Streaming 4D Instance-Grounded Geometry Transformer",
+      "published": "2026-07-21",
+      "status": "arXiv 预印本 v2 · 12 月 4 日修订 · 补收",
+      "summary": "用已看到的视频帧同时更新相机位姿、场景几何和实例身份。表 3 的长序列设置中，四个数据集的平均实例追踪 T-mIoU 为 58.84，SAM2 为 45.38。约 0.7 GB 显存只统计流式聚类，不是整套模型的显存；它也不显式建模物体运动或非刚性形变。",
+      "url": "https://arxiv.org/abs/2607.19228v2",
+      "pdf": "https://arxiv.org/pdf/2607.19228v2",
+      "tags": [
+        "流式 4D 重建",
+        "实例追踪",
+        "显存",
+        "动态场景"
+      ]
+    }
+  ]
+}
