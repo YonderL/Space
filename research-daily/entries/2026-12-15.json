@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-15",
+  "note": "本期按 arXiv 12 月 14 日公开列表筛选，卡片日期为 v1 首次提交日。具身 RSI 未筛到符合跨回合保留标准且值得新增的条目。已分别检索量子位、机器之心和减论的公开网页与微信索引，未核实与本期条目相对应的公众号原文，下列链接均为论文原文。",
+  "papers": [
+    {
+      "id": "mosaic4d",
+      "topic": "vision-4d",
+      "title": "Mosaic4D: Ray-Anchored 4D Mesh Generation",
+      "published": "2026-12-11",
+      "status": "arXiv 预印本 v1",
+      "summary": "把动态物体的每一帧放进沿相机射线定位的局部包围盒，联合估计各帧位置，再让帧间在隐空间共享信息，避免大位移时用同一个大包围盒牺牲几何细节。作者在 ActionBench 和 Mosaic4DBench 上报告更好的几何质量与时序对齐；真实视频仍依赖物体掩码、焦距估计和遮挡补全，固定拓扑不能表达部件分裂或合并。",
+      "url": "https://arxiv.org/abs/2612.18685v1",
+      "pdf": "https://arxiv.org/pdf/2612.18685v1",
+      "tags": [
+        "4D 网格",
+        "动态重建",
+        "相机射线"
+      ]
+    },
+    {
+      "id": "visual-thought-action",
+      "topic": "agentic-wam",
+      "title": "Visual Thought Action Model: Grounding Video Foundation Models for Generalizable Robot Manipulation",
+      "published": "2026-12-11",
+      "status": "arXiv 预印本 v1",
+      "summary": "智能体先把任务拆成子任务，由视频模型想象每段操作，再用逆动力学把视频计划压成动作记忆，交给 VLA 按实时观测闭环执行。作者在五个未见真机任务上报告成功率 81%，直控对照为 84%；平均耗时从约 15 分钟降到 25 秒。方案用过约 20 小时目标实体适配数据，这组结果不等于未经适配的零样本控制，也不证明跨回合自改进。",
+      "url": "https://arxiv.org/abs/2612.19032v1",
+      "pdf": "https://arxiv.org/pdf/2612.19032v1",
+      "tags": [
+        "Agentic WAM",
+        "视频规划",
+        "反馈控制",
+        "真机评测"
+      ]
+    },
+    {
+      "id": "plami",
+      "topic": "robot-use-agent",
+      "title": "PLAMI: Efficient Robot Agents for Long-Horizon Manipulation",
+      "published": "2026-12-11",
+      "status": "arXiv 预印本 v1",
+      "summary": "智能体把子任务交给冻结的 VLA，通过结构化执行报告和压缩视觉反馈判断进展；失败后可重试，也可直接接管做局部修正，决策不使用模拟器特权状态或成功标签。作者在 RoboCasa365 上相对仅用基础观察和控制工具的智能体报告成功率高 16.7 个百分点、推理成本降为约 1/3.6，并另评估了真机 UR5。这检验的是回合内监控与干预，不是跨回合自改进。",
+      "url": "https://arxiv.org/abs/2612.19034v1",
+      "pdf": "https://arxiv.org/pdf/2612.19034v1",
+      "tags": [
+        "Robot-Use Agent",
+        "长程操作",
+        "失败恢复",
+        "冻结 VLA"
+      ]
+    }
+  ]
+}
