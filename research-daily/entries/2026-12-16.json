@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-16",
+  "note": "本期筛选 arXiv 12 月 15 日公开列表，卡片日期为 v1 首次提交日。已分别检索量子位、机器之心与减论的公开网页及微信索引，未核实本期论文对应的公众号原文。",
+  "papers": [
+    {
+      "id": "track-action-model",
+      "topic": "vision-4d",
+      "title": "Track Action Model: Repurposing a 3D Point Tracker as a Generalizable Manipulation Policy",
+      "published": "2026-12-14",
+      "status": "arXiv 预印本 v1",
+      "summary": "从初始 RGB-D 和指令预测稠密三维运动，再从任务相关点的运动表征读出位姿和夹爪指令。作者报告只用合成操作示范适配也能迁移到含遮挡、干扰物和倾倒的真机任务；整段动作开环执行，不代表能根据新观测纠错。",
+      "url": "https://arxiv.org/abs/2612.22942v1",
+      "pdf": "https://arxiv.org/pdf/2612.22942v1",
+      "tags": [
+        "4D 点轨迹",
+        "合成到真机",
+        "开环控制"
+      ]
+    },
+    {
+      "id": "bayesian-rua",
+      "topic": "robot-use-agent",
+      "title": "Bayesian-RUA: Posterior-Guided Epistemic Control Across Robot-Use Agents",
+      "published": "2026-12-14",
+      "status": "arXiv 预印本 v1",
+      "summary": "在工具层跟踪深度偏差和失败不确定性，按需调用腕部视角核验或局部搜索抓取点。作者在配对仿真中报告 Fast-RUA 27B-RL 的严重漂移子集成功率从 45.8% 升到 79.2%；不是总体成功率，也不是实机验证。",
+      "url": "https://arxiv.org/abs/2612.22791v1",
+      "pdf": "https://arxiv.org/pdf/2612.22791v1",
+      "tags": [
+        "Robot-Use Agent",
+        "深度漂移",
+        "主动感知"
+      ]
+    },
+    {
+      "id": "atomharness",
+      "topic": "robot-use-agent",
+      "title": "AtomHarness: Atomic-Level Harnessing for Efficient Agentic Robots",
+      "published": "2026-12-14",
+      "status": "arXiv 预印本 v1",
+      "summary": "将任务拆成效果可检查的短动作，交由解析模块或冻结 VLA 执行，规划与失败恢复才调用大模型。作者在 LIBERO-PRO 仿真中报告成功率接近 Harness VLA、调用约为其七分之一；在 RoboTwin 2.0 上则改为把整项任务交给 VLA，不是通用的短动作交接，也不是跨回合学习。",
+      "url": "https://arxiv.org/abs/2612.22959v1",
+      "pdf": "https://arxiv.org/pdf/2612.22959v1",
+      "tags": [
+        "Robot-Use Agent",
+        "原子动作",
+        "失败恢复"
+      ]
+    }
+  ]
+}
