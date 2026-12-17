@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-17",
+  "note": "本期筛选 arXiv 12 月 16 日公开列表及近期修订，卡片日期为 v1 首次提交日。已分别检索量子位、机器之心与减论的公开站点及微信索引，未核实本期入选论文对应的公众号原文。",
+  "papers": [
+    {
+      "id": "roborsibench",
+      "topic": "embodied-rsi",
+      "title": "RoboRSIBench: Benchmarking Recursive Self-Improvement in Embodied Agents",
+      "published": "2026-12-15",
+      "status": "arXiv 预印本 v1",
+      "summary": "将无练习、直接练目标、只练前置任务分开，在相同隐藏仿真初始条件下冻结智能体评估，每个条件只试一次且不给评分反馈。作者报告，仅练前置任务后，两套智能体的完成数分别从 8/75 到 12/75、14/75 到 18/75；也有任务退步。各前置任务的练习预算可叠加，且实验固定了更新流程，不证明智能体改进了学习流程本身。",
+      "url": "https://arxiv.org/abs/2612.25122v1",
+      "pdf": "https://arxiv.org/pdf/2612.25122v1",
+      "tags": [
+        "具身自改进",
+        "配对隐藏测试",
+        "前置任务迁移"
+      ]
+    },
+    {
+      "id": "uni-mapx",
+      "topic": "robot-use-agent",
+      "title": "Uni-MapX: Metric Point Clouds as Shared State for Robot-Use Agents",
+      "published": "2026-12-14",
+      "status": "arXiv 预印本 v2（12 月 15 日修订）",
+      "summary": "用腕部 RGB 相机随动作获取的多个视角在线构建带尺度的三维点云，供语言规划与控制共同查询；不确定时可再看一眼。作者报告 Astra 版本在 RoboDojo 仿真抽样上的综合评分为 91.02/100；这是分级得分，不是成功率。不同规划模型和评测规则的榜单条目不能直接归因比较。",
+      "url": "https://arxiv.org/abs/2612.22483v2",
+      "pdf": "https://arxiv.org/pdf/2612.22483v2",
+      "tags": [
+        "Robot-Use Agent",
+        "度量点云",
+        "多视角感知",
+        "RoboDojo"
+      ]
+    }
+  ]
+}
