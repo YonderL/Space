@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-18",
+  "note": "本期筛选 arXiv 近期公开条目，卡片日期为 v1 首次提交日。已分开检索量子位、机器之心与减论的公开站点及微信索引，未核实这两篇论文对应的公众号原文。",
+  "papers": [
+    {
+      "id": "ruabench",
+      "topic": "robot-use-agent",
+      "title": "RUABench: A Real-Time Dynamic Manipulation Benchmark for Robot-Use Agents",
+      "published": "2026-12-15",
+      "status": "arXiv 预印本 v1",
+      "summary": "在 73 种动态操作配置中比较四种计时模式。实时模式下，模型推理时仿真继续运行，推理耗时直接占用操作窗口。作者发现，离线表现不能可靠预测实时表现，延长推理的收益也随时限收紧而缩小。结论来自仿真，不是真机验证。",
+      "url": "https://arxiv.org/abs/2612.25287v1",
+      "pdf": "https://arxiv.org/pdf/2612.25287v1",
+      "tags": [
+        "动态操作",
+        "实时仿真",
+        "推理延迟"
+      ]
+    },
+    {
+      "id": "explicit-intelligence",
+      "topic": "robot-use-agent",
+      "title": "Explicit Intelligence: Scaling Real-Time and Closed-Loop Code-as-Policies for Robot Deployments",
+      "published": "2026-12-16",
+      "status": "arXiv 预印本 v1",
+      "summary": "代码智能体在数字孪生中离线迭代任务程序；真机执行时由预编译技能和视觉监测触发调整或恢复，不调用语言模型。作者在一个真机货架场景报告每小时 240 次取放；包含 19 个子任务的摆桌演示则在仿真中完成，不代表开放环境的真机泛化。",
+      "url": "https://arxiv.org/abs/2612.26639v1",
+      "pdf": "https://arxiv.org/pdf/2612.26639v1",
+      "tags": [
+        "代码策略",
+        "闭环恢复",
+        "仿真到真机"
+      ]
+    }
+  ]
+}
