@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-19",
+  "note": "本期筛选 arXiv 近期公开条目，卡片日期为 v1 首次提交日。分别检索了量子位、机器之心及减论的公开站点与微信索引，未核实入选论文对应的公众号原文。",
+  "papers": [
+    {
+      "id": "cohere-robot-use",
+      "topic": "embodied-rsi",
+      "title": "Scaling Unattended Evolution of Robot-Use Agents in the Real World",
+      "published": "2026-12-16",
+      "status": "arXiv 预印本 v1",
+      "summary": "让执行和场景复位分别规划，并用后台复盘将多次执行中的经验整理成可复用技能与工具。作者报告，五个双臂工位累计运行 200.6 机器人小时、311 回合，期间无需人工干预；重新启动智能体会话后，共享技能库仍可沿用。保留下来的是工具和技能，没有更新模型权重；无人干预也不等于每回合都成功。",
+      "url": "https://arxiv.org/abs/2612.27471v1",
+      "pdf": "https://arxiv.org/pdf/2612.27471v1",
+      "tags": [
+        "跨回合技能复用",
+        "真机复位",
+        "异步复盘"
+      ]
+    },
+    {
+      "id": "act-observe-evolve",
+      "topic": "embodied-rsi",
+      "title": "Act, Observe, Evolve: Dynamics-Grounded Real2Sim2Real for Adaptive Deformable Manipulation",
+      "published": "2026-12-17",
+      "status": "arXiv 预印本 v1",
+      "summary": "用真实交互中的三维运动序列校准可变形物体仿真，再让智能体在仿真中重试并修订可执行策略。作者报告，一轮部署反馈后，四项真机任务的完成数从 36/52 到 44/52，其中一项少成功一次。这个对比只检验了一轮联合更新，不能单独归因给物理模型或策略修订。",
+      "url": "https://arxiv.org/abs/2612.28265v1",
+      "pdf": "https://arxiv.org/pdf/2612.28265v1",
+      "tags": [
+        "可变形物体",
+        "4D 运动监督",
+        "真机反馈"
+      ]
+    }
+  ]
+}
