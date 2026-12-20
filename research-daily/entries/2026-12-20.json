@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-20",
+  "note": "本期回看 arXiv 周末前的公开条目，卡片日期为 v1 首次提交日。分别检索了量子位、机器之心与减论的公开站点及微信索引，未核实入选论文对应的公众号原文。",
+  "papers": [
+    {
+      "id": "grimodex",
+      "topic": "robot-use-agent",
+      "title": "GrimoDex: How Far Can Robot-Use Agents Reach in Cross-Embodiment Dexterous Manipulation?",
+      "published": "2026-12-17",
+      "status": "arXiv 预印本 v1",
+      "summary": "代码智能体利用机械臂和灵巧手的物理描述，在仿真中通过触觉反馈改写抓取程序。作者报告，固定程序在 Bench2Dex 的 26 项任务、12 种臂手配置上总体成功率为 80.3%。测试时不调用语言模型，不等于开发时不用模型或无需各本体的先验信息；该成功率不是同等规模的真机成绩。",
+      "url": "https://arxiv.org/abs/2612.28344v1",
+      "pdf": "https://arxiv.org/pdf/2612.28344v1",
+      "tags": [
+        "灵巧操作",
+        "触觉反馈",
+        "代码策略"
+      ]
+    },
+    {
+      "id": "roboworld4d",
+      "topic": "agentic-wam",
+      "title": "RoboWorld4D: A Coherent 4D World Model Toward Real-Time Scene Forecasting for Robotic Manipulation",
+      "published": "2026-12-14",
+      "status": "arXiv 预印本 v1",
+      "summary": "预测有尺度的三维点轨迹，用同一物体上的点应保持一致运动的约束减少形变。预测作为下一段动作的目标，执行后用新观测刷新。作者在 Franka 上报告 10 Hz 控制；这是控制频率，不是每秒产生十次完整预测，也不代表免训练，真机模型使用了四项任务的 320 条示范。",
+      "url": "https://arxiv.org/abs/2612.23210v1",
+      "pdf": "https://arxiv.org/pdf/2612.23210v1",
+      "tags": [
+        "4D 场景预测",
+        "三维目标轨迹",
+        "闭环控制"
+      ]
+    }
+  ]
+}
