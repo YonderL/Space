@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-21",
+  "note": "本期补录此前尚未收录的三篇预印本。量子位、机器之心、减论的公众号原文未核验，未据此收录。",
+  "papers": [
+    {
+      "id": "amomo",
+      "topic": "vision-4d",
+      "title": "AMoMo: The Future as a Query for World Motion Models",
+      "published": "2026-12-17",
+      "status": "arXiv 预印本 v1",
+      "summary": "从预训练视频模型的未来 token 读取运动线索，不生成未来画面；结合深度与相机几何，预测接触点和度量三维轨迹。作者报告七个测试集的平均位移误差由最强对照的 24.7 cm 降到 13.8 cm；这是轨迹预测误差，不是机器人闭环成功率。",
+      "url": "https://arxiv.org/abs/2612.29449v1",
+      "pdf": "https://arxiv.org/pdf/2612.29449v1",
+      "tags": [
+        "三维运动预测",
+        "接触点",
+        "视频扩散"
+      ]
+    },
+    {
+      "id": "meo-wm",
+      "topic": "agentic-wam",
+      "title": "MEO-WM: Multi-view Efficiency-Oriented World Model for Better Zero-Shot Robotic Planning",
+      "published": "2026-12-17",
+      "status": "arXiv 预印本 v1",
+      "summary": "用动作条件世界模型预测多个相机视角的未来表征，再按视角动态加权，搜索更接近目标的动作。作者在仿真和 Franka FR3 上评估；相较朴素三视角 V-JEPA-AC，预测器 FLOPs 约为六分之一，这不等于整套规划提速六倍。",
+      "url": "https://arxiv.org/abs/2612.29441v1",
+      "pdf": "https://arxiv.org/pdf/2612.29441v1",
+      "tags": [
+        "多视角",
+        "潜空间世界模型",
+        "零样本规划"
+      ]
+    },
+    {
+      "id": "dexloop",
+      "topic": "embodied-rsi",
+      "title": "DexLoop: A Scalable, Generalizable, Asynchronous Learning System for Real-World Robot Post-Training",
+      "published": "2026-12-17",
+      "status": "arXiv 预印本 v1",
+      "summary": "把真机执行和云端更新解耦，用有人介入的在线采集迭代更新策略。作者报告三项流程对比中，在线后训练的端到端耗时为 4.0 小时，离线迭代对照为 15.5–33.0 小时；这验证的是带人类反馈的真机后训练流程，不是无人递归自改进。",
+      "url": "https://arxiv.org/abs/2612.29272v1",
+      "pdf": "https://arxiv.org/pdf/2612.29272v1",
+      "tags": [
+        "真机后训练",
+        "人类介入",
+        "异步学习"
+      ]
+    }
+  ]
+}
