@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-22",
+  "note": "本期关注失败恢复、策略跨轮更新，以及会话重启后保留的空间记忆。量子位、机器之心、减论的公众号原文未核验，未据此收录。",
+  "papers": [
+    {
+      "id": "auro-rua",
+      "topic": "robot-use-agent",
+      "title": "AuroRUA: Training VLMs into Open-Source Robot-Use Agents with Reflective Fine-Tuning",
+      "published": "2026-12-18",
+      "status": "arXiv 预印本 v1",
+      "summary": "从失败源头的那一步重新探索，用审查智能体给出的反思寻找恢复路径，再用恢复轨迹微调视觉语言模型。作者报告 LIBERO-PRO 四套仿真任务总体成功率为 80.9%，并展示了向 AgileX Piper 真机的迁移；80.9% 是仿真成绩，不是真机成功率，也不是部署时持续更新。",
+      "url": "https://arxiv.org/abs/2612.31345v1",
+      "pdf": "https://arxiv.org/pdf/2612.31345v1",
+      "tags": [
+        "机器人使用智能体",
+        "工具调用",
+        "反思微调"
+      ]
+    },
+    {
+      "id": "manicycle",
+      "topic": "embodied-rsi",
+      "title": "ManiCycle: Closing the Loop on Policy Self-Improvement with Weight Editing",
+      "published": "2026-12-18",
+      "status": "arXiv 预印本 v1",
+      "summary": "在任务和工作台配置好之后，根据执行证据选择补采示范微调或直接编辑策略权重，再用闭环试验评估。作者报告 17 个 LIBERO 任务的 372 个留出起点上，两轮更新使总体成功率从 64.52% 升至 79.57% 和 84.68%；这是固定测试起点的两轮结果，不代表每个任务都提升。",
+      "url": "https://arxiv.org/abs/2612.30834v1",
+      "pdf": "https://arxiv.org/pdf/2612.30834v1",
+      "tags": [
+        "跨轮改进",
+        "权重编辑",
+        "留出起点"
+      ]
+    },
+    {
+      "id": "continual-robot-use-agents",
+      "topic": "robot-use-agent",
+      "title": "From Episodic to Continual Robot-Use Agents for Long-Horizon Mobile Manipulation",
+      "published": "2026-12-18",
+      "status": "arXiv 预印本 v1",
+      "summary": "把场景观察与操作记录写入持久空间记忆，供新会话继续使用。作者报告重启会话的对照中，任务完成率为 95.0%，同设置下 3D-Mem 为 85.0%、DovSG 为 87.5%。保留下来的是场景与操作证据，不是模型权重更新。",
+      "url": "https://arxiv.org/abs/2612.31068v1",
+      "pdf": "https://arxiv.org/pdf/2612.31068v1",
+      "tags": [
+        "会话重启",
+        "空间记忆",
+        "移动操作"
+      ]
+    }
+  ]
+}
