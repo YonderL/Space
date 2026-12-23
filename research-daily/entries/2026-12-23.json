@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-23",
+  "note": "前三篇为新筛选的预印本，Thinker-RSI 为此前未收录的12月21日修订版（v4）。量子位、机器之心、减论的公众号原文未核验，未据此收录。",
+  "papers": [
+    {
+      "id": "simon",
+      "topic": "embodied-rsi",
+      "title": "Do as SIMON Says: Agentic Self-Improving Motion Synthesis for Humanoid Robots",
+      "published": "2026-12-21",
+      "status": "arXiv 预印本 v1",
+      "summary": "用可编辑代码生成全身动作，通过物理执行检查参考轨迹与实际运动的差异，再沉淀经验、工具和技能。作者摘要报告迁移上下文使首次操作成功率由34.7%升至77.3%；这类语言与技能记忆的改进不等于更新模型参数。",
+      "url": "https://arxiv.org/abs/2612.35514v1",
+      "pdf": "https://arxiv.org/pdf/2612.35514v1",
+      "tags": [
+        "全身控制",
+        "经验复用",
+        "代码策略"
+      ]
+    },
+    {
+      "id": "dexwla",
+      "topic": "robot-use-agent",
+      "title": "DexWLA: Scaling Embodied Foundation Models for Agentic Dexterous Manipulation",
+      "published": "2026-12-21",
+      "status": "arXiv 预印本 v1",
+      "summary": "让通用视觉语言模型负责语义推理，具身模型负责快速反馈控制，并通过多模态指令和 critic 实现任务重规划。作者报告 Sharpa North 十项真机任务零样本成功率65%，扰动拼图试验完成率92.1%（代码策略对照55.6%）；零样本不等于没有预训练。",
+      "url": "https://arxiv.org/abs/2612.35449v1",
+      "pdf": "https://arxiv.org/pdf/2612.35449v1",
+      "tags": [
+        "灵巧操作",
+        "世界动作模型",
+        "智能体闭环"
+      ]
+    },
+    {
+      "id": "robonemesis",
+      "topic": "robot-use-agent",
+      "title": "RoboNemesis: Active Testing of Agentic Robotics",
+      "published": "2026-12-21",
+      "status": "arXiv 预印本 v1",
+      "summary": "针对固定机器人程序主动搜索违反其隐含物理假设的场景，再由独立求解器验证任务仍可解。作者报告 LIBERO-Plus 和 KinDER 初步仿真试验中，490个常规测试满分程序有75%在至少一种测试智能体下暴露失败；这是针对性测试发现的比例，不是自然场景失败率。",
+      "url": "https://arxiv.org/abs/2612.35259v1",
+      "pdf": "https://arxiv.org/pdf/2612.35259v1",
+      "tags": [
+        "主动评测",
+        "失败归因",
+        "程序泛化"
+      ]
+    },
+    {
+      "id": "thinker-rsi",
+      "topic": "embodied-rsi",
+      "title": "Thinker-RSI: A Self-Improving Agentic Harness for Humanoid Robot",
+      "published": "2026-12-11",
+      "status": "arXiv 预印本 v4",
+      "summary": "同时更新智能体的检查与恢复策略、用验证过的执行数据训练动作与世界预测模型。作者在两项 RoboDojo 任务中报告 RGB-D review 12/20、Harness RSI 16/20、双环18/20；12月21日v4摘要补充了总体量化结果，不能将两项仿真任务外推为所有任务的提升。",
+      "url": "https://arxiv.org/abs/2612.18668v4",
+      "pdf": "https://arxiv.org/pdf/2612.18668v4",
+      "tags": [
+        "双环RSI",
+        "策略更新",
+        "多模态记忆"
+      ]
+    }
+  ]
+}
