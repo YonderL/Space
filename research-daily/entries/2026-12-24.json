@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-24",
+  "note": "本期覆盖冻结迁移评测、闭环规划、4D表征与交互式机器人智能体。量子位、机器之心、减论的公众号原文未核验，未据此收录。",
+  "papers": [
+    {
+      "id": "rua-arena",
+      "topic": "embodied-rsi",
+      "title": "RUA-Arena: Benchmarking Recursive Self-Improvement for Robot-Use Agents",
+      "published": "2026-12-22",
+      "status": "arXiv 预印本 v1",
+      "summary": "以练习、冻结、迁移三步检验智能体保留的代码、技能和记忆，覆盖539个验证实例、4410次评估。作者报告 GPT-6.3 Astra 上 EmbodiedEvo 的留出成功率68.9%，而 GPT-6-Luna 上没有框架超过2.2%；全部在物理仿真中，结果依赖基础模型和评估预算。",
+      "url": "https://arxiv.org/abs/2612.37516v1",
+      "pdf": "https://arxiv.org/pdf/2612.37516v1",
+      "tags": [
+        "RUA",
+        "冻结评测",
+        "跨回合迁移"
+      ]
+    },
+    {
+      "id": "rap",
+      "topic": "agentic-wam",
+      "title": "RAP: Resolution-Aware World-Model Planning via Error-Guided Early Stopping",
+      "published": "2026-12-22",
+      "status": "arXiv 预印本 v1",
+      "summary": "当候选动作带来的预测收益小于世界模型误差所允许的分辨率时提前结束规划搜索，再用实际执行进展调整后续搜索。作者报告12组闭环预算实验平均减少29%的每次决策模型评估次数，并保持与默认方案相近的成功率；评估次数减少不等于端到端耗时同比减少。",
+      "url": "https://arxiv.org/abs/2612.37619v1",
+      "pdf": "https://arxiv.org/pdf/2612.37619v1",
+      "tags": [
+        "世界模型规划",
+        "误差估计",
+        "早停"
+      ]
+    },
+    {
+      "id": "egouniverse",
+      "topic": "vision-4d",
+      "title": "EgoUniVerse: Unified Egocentric World Modeling via Video-Like Embodied Representations",
+      "published": "2026-12-22",
+      "status": "arXiv 预印本 v1",
+      "summary": "把第一视角视频、度量相机轨迹和重力对齐的全身姿态统一建模，支持视频到运动重建，以及姿态条件下的视频生成。作者在 NymeriaPlus 与 Ego-Exo4D 上报告世界坐标关节误差约减半；这是人体运动重建及生成，不是机器人控制验证。",
+      "url": "https://arxiv.org/abs/2612.37754v1",
+      "pdf": "https://arxiv.org/pdf/2612.37754v1",
+      "tags": [
+        "第一视角",
+        "4D运动表征",
+        "全身姿态"
+      ]
+    },
+    {
+      "id": "shine-talk2switch",
+      "topic": "robot-use-agent",
+      "title": "Speak, Plan, Switch: A Benchmark and Interactive Agent Harness for Acting on Evolving User Intent",
+      "published": "2026-12-22",
+      "status": "arXiv 预印本 v1",
+      "summary": "用时间索引的共享场景记忆支持执行中改变指令而不重置环境，并以失败反馈修复示范采集程序、微调VLA执行器。作者报告 LIBERO-Goal-Switch 指令成功率相对原始π₀.₅提高63.83个百分点；这同时改变了执行器和智能体框架，不是仅靠记忆实现的收益。",
+      "url": "https://arxiv.org/abs/2612.37610v1",
+      "pdf": "https://arxiv.org/pdf/2612.37610v1",
+      "tags": [
+        "任务切换",
+        "场景记忆",
+        "VLA微调"
+      ]
+    }
+  ]
+}
