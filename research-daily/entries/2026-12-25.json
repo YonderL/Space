@@ -1,0 +1,90 @@
+{
+  "date": "2026-12-25",
+  "note": "本期收录12月24日 arXiv 新公告及近期未入档的 TreeHarness v2（首发12月21日、23日修订）。已检索量子位、机器之心、减论的公开微信索引与官方站点，减论站点提供 Memor 与 The Harness 的检索线索；三家公众号原文均未独立核实，未把聚合转载视为原文。以论文原文与作者报告为准。",
+  "papers": [
+    {
+      "id": "memor",
+      "topic": "vision-4d",
+      "title": "Memor: Scaling Flexible Memory Decoding for Spatial Intelligence",
+      "published": "2026-12-23",
+      "status": "arXiv 预印本 v1",
+      "summary": "Meta 与 CMU 将相机位姿、度量几何预训练得到的场景记忆作为共享视觉骨干，用不同查询解码跟踪、语言定位、导航和新视角合成。同一骨干兼容离线和流式输入；WorldTrack 动态点 APD 离线84.3%、在线83.2%（表6）。该指标经过尺度对齐，在线按16帧成块更新；各任务仍需训练专门解码器，不能解读为零样本实时操控。",
+      "url": "https://arxiv.org/abs/2612.38632v1",
+      "pdf": "https://arxiv.org/pdf/2612.38632v1",
+      "tags": [
+        "4D tracking",
+        "场景记忆",
+        "几何预训练",
+        "WorldTrack"
+      ]
+    },
+    {
+      "id": "treeharness",
+      "topic": "embodied-rsi",
+      "title": "TreeHarness: Verified Task-Decomposed Search Trees for Experience Retrieval and a Causal Data Engine toward Recursive Self-Improvement",
+      "published": "2026-12-21",
+      "status": "arXiv 预印本 v2（12月23日修订）",
+      "summary": "将任务分为四层，利用验证后的搜索树检索经验、定位策略不足，并从同一检查点的成功与失败候选中提取训练数据。v2 附录报告两轮技能 LoRA 适配后，在250个目标厨房测试单元上，无状态恢复搜索成功率由75.6%升至79.6%。恢复检查点依赖模拟器，实验仅在仿真中进行；两轮改进不代表长期持续增长。",
+      "url": "https://arxiv.org/abs/2612.34417v2",
+      "pdf": "https://arxiv.org/pdf/2612.34417v2",
+      "tags": [
+        "RSI",
+        "WAM",
+        "LoRA",
+        "RoboCasa365",
+        "分层搜索"
+      ]
+    },
+    {
+      "id": "worldrua",
+      "topic": "agentic-wam",
+      "title": "WorldRUA: Zero-Shot Robot-Use Agents with a Built-in World Model",
+      "published": "2026-12-23",
+      "status": "arXiv 预印本 v1",
+      "summary": "智能体按下一步任务需要增量建模局部精细几何，对程序进行虚拟预演并主动补拍不确定区域，跨任务保留场景记忆。在同一基础模型下，作者报告 RoboTwin 2.0 成功率85.0%→90.6%，每回合耗时下降37%；双臂真机三类任务完成8/12次（基线5/12）。此处世界模型是持续构建的几何与程序预演系统，不是通用视频生成模型；小规模真机测试不构成安全保证。",
+      "url": "https://arxiv.org/abs/2612.38306v1",
+      "pdf": "https://arxiv.org/pdf/2612.38306v1",
+      "tags": [
+        "RUA",
+        "Agentic WAM",
+        "主动感知",
+        "世界模型",
+        "场景记忆"
+      ]
+    },
+    {
+      "id": "robo-pi",
+      "topic": "robot-use-agent",
+      "title": "What Makes a Good Harness for Robot-Use Agents?",
+      "published": "2026-12-23",
+      "status": "arXiv 预印本 v1",
+      "summary": "Robo-Pi 在持久 Python 工作区运行智能体生成的程序，将快速感知与反馈控制交给程序，允许执行前检查路径并调用学习式控制策略。使用 GPT-6.1 Sol 高推理档，在 EFE Standard 的481项核心任务中成功率接近 Codex，平均每次试验输入 token 少48.8%。这是特定模型与基准的效率比较，并非真机普遍加速或模型权重自进化。",
+      "url": "https://arxiv.org/abs/2612.38661v1",
+      "pdf": "https://arxiv.org/pdf/2612.38661v1",
+      "tags": [
+        "RUA",
+        "Harness",
+        "Robo-Pi",
+        "EFE",
+        "反馈控制"
+      ]
+    },
+    {
+      "id": "the-harness",
+      "topic": "robot-use-agent",
+      "title": "The Harness: One Agent Harness for Anything that Acts",
+      "published": "2026-12-23",
+      "status": "arXiv 预印本 v1",
+      "summary": "将可复用代码、学习式技能、语言模型依次用于感知决策和执行，并用程序守卫和固定约束检查命令；通过配置接入不同模型与本体。Max 设置在 RoboDojo 全部34项非 Open 任务中报告72.12分、64.58%成功率。两类指标需区分，仿真成绩与跨数字环境演示也不能证明通用真机安全或持续参数更新。",
+      "url": "https://arxiv.org/abs/2612.39739v1",
+      "pdf": "https://arxiv.org/pdf/2612.39739v1",
+      "tags": [
+        "RUA",
+        "Harness",
+        "RoboDojo",
+        "代码策略",
+        "技能编排"
+      ]
+    }
+  ]
+}
