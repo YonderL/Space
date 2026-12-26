@@ -1,0 +1,107 @@
+{
+  "date": "2026-12-26",
+  "note": "本期基于12月25日 arXiv 新公告，重点是机器人智能体的跨仿真训练、程序自改进及执行记忆。未为 Agentic WAM 单独凑数。已分别检索量子位、机器之心、减论公开微信索引及官方站点；未取得可核验公众号原文，减论站点打开的是较早缓存。本期只采用论文原文，指标均为作者报告。",
+  "papers": [
+    {
+      "id": "sift-4d",
+      "topic": "vision-4d",
+      "title": "SIFT-4D: Learning Selective Transfer for Feed-forward 4D Reconstruction and Tracking in Real-world Videos",
+      "published": "2026-12-24",
+      "status": "arXiv 预印本 v1",
+      "summary": "借助视觉基础模型生成真实视频的伪标签，根据运动质量筛选监督，并以验证集反馈训练轻量 RL 控制器，动态调节真实数据损失权重。作者报告真实 Stereo4D 与 WorldTrack 的世界坐标跟踪 EPE 相对既有方法分别下降47.6%和12.1%。控制器调整的是全局权重，尚未实现逐样本精细选择；收益来自训练阶段，不是部署时递归自改进。",
+      "url": "https://arxiv.org/abs/2612.40950v1",
+      "pdf": "https://arxiv.org/pdf/2612.40950v1",
+      "tags": [
+        "4D tracking",
+        "真实视频",
+        "伪标签",
+        "强化学习"
+      ]
+    },
+    {
+      "id": "looprua",
+      "topic": "embodied-rsi",
+      "title": "LoopRUA: A Self-Improving Robot-Use Agent: the Winning Solution to PhyRC 2027 Phase 1",
+      "published": "2026-12-24",
+      "status": "arXiv 预印本 v1",
+      "summary": "固定权重的代码智能体在人类监督下，通过仿真实验修订双机器人给坐姿假人穿衣的程序、工具与记忆；以新布局从头测试决定是否保留改动。作者报告挑战赛第一阶段所有隐藏布局均获50分，得分速度0.393分/秒，排名35队第一。部署为冻结程序，不调用 VLM；任务和衣物特定，真机迁移与人体接触验证尚未完成。",
+      "url": "https://arxiv.org/abs/2612.40549v1",
+      "pdf": "https://arxiv.org/pdf/2612.40549v1",
+      "tags": [
+        "RSI",
+        "RUA",
+        "可执行代码",
+        "双臂协作",
+        "验证门控"
+      ]
+    },
+    {
+      "id": "rua-r1",
+      "topic": "robot-use-agent",
+      "title": "RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents",
+      "published": "2026-12-24",
+      "status": "arXiv 预印本 v1",
+      "summary": "从 Qwen3.8-27B 出发，仅用在线 RL 在7个模拟器、5种物理引擎、10种本体及13,890个场景中学习机器人工具调用；异步优化与渐进课程针对探索差异。作者报告四个仿真基准平均80.0%（较底模+60.1个百分点）、LIBERO-PRO零样本88.3%，并在四种真机平台配对评估。最多3.1倍端到端加速是特定对照结果，不代表全面超越 GPT-6 Astra 或部署中继续更新权重。",
+      "url": "https://arxiv.org/abs/2612.41437v1",
+      "pdf": "https://arxiv.org/pdf/2612.41437v1",
+      "tags": [
+        "RUA",
+        "在线RL",
+        "Qwen",
+        "多模拟器",
+        "Sim2Real"
+      ]
+    },
+    {
+      "id": "eta0",
+      "topic": "robot-use-agent",
+      "title": "η₀: On the Emergence of Robot Use Capabilities in Agentic Models",
+      "published": "2026-12-24",
+      "status": "arXiv 预印本 v1",
+      "summary": "27B ETA0 通过 OpenETA 统一机器人接口，依据执行反馈选择感知与动作。仅用38个 LIBERO 任务的2,083条成功轨迹微调，24项 RoboCasa 厨房任务成功率25.0%→50.4%；仿真训练版在 Franka 移动目标恢复测试中5/5成功。混合真机与仿真数据训练的完整模型另报告29/30次 Franka 成功，不能把它归因于纯仿真；少量测试不证明广泛泛化。",
+      "url": "https://arxiv.org/abs/2612.40976v1",
+      "pdf": "https://arxiv.org/pdf/2612.40976v1",
+      "tags": [
+        "RUA",
+        "OpenETA",
+        "SFT",
+        "机器人反馈",
+        "Sim2Real"
+      ]
+    },
+    {
+      "id": "rua-forget",
+      "topic": "robot-use-agent",
+      "title": "When Should Robot-Use Agents Forget?",
+      "published": "2026-12-24",
+      "status": "arXiv 预印本 v1",
+      "summary": "在相同抓取后状态和新鲜视觉观测下，对比保留与清除对话历史：总体差仅1.15个百分点，却掩盖滑脱时+44.3、抓取完好时−42.0个百分点的反向效应。视觉触发的 Anchor Preemption 在预设滑脱的闭环回合中将成功率12.1%提高至64.3%。仿真检查时暂停物理步进；不能据此推断真实滑脱频率或真机实时停止能力。",
+      "url": "https://arxiv.org/abs/2612.41181v1",
+      "pdf": "https://arxiv.org/pdf/2612.41181v1",
+      "tags": [
+        "RUA",
+        "记忆",
+        "失效恢复",
+        "反事实评估",
+        "视觉反馈"
+      ]
+    },
+    {
+      "id": "groundedrua",
+      "topic": "robot-use-agent",
+      "title": "GroundedRUA: Local Physical Grounding for Long-Horizon Robot-Use Agents",
+      "published": "2026-12-24",
+      "status": "arXiv 预印本 v1",
+      "summary": "在冻结基础模型外添加局部物理计算，用机载观测判断动作可行性、诊断执行偏差并保护已完成任务状态，不依赖持久世界模型或策略训练。GPT-6.2-Sol 在 BEHAVIOR-1K 全100任务共300回合中报告70.7%单次成功率、平均进度0.809；78.0% Pass@2 允许第二次独立尝试，不是单次成功率。作者展示向实体轮式双臂机器人的迁移，但不能把仿真总榜成绩外推为真机成功率。",
+      "url": "https://arxiv.org/abs/2612.41331v1",
+      "pdf": "https://arxiv.org/pdf/2612.41331v1",
+      "tags": [
+        "RUA",
+        "移动操作",
+        "物理反馈",
+        "BEHAVIOR-1K",
+        "长时序"
+      ]
+    }
+  ]
+}
