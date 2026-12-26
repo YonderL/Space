@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="STG-CoTrack：视觉语义与时空轨迹引导的跨视角协同多目标跟踪论文主页，涵盖方法架构、Griffin-25m 与 V2X-Seq-SPD 双基准结果及交互式遮挡跟踪演示。">
+  <title>STG-CoTrack：视觉语义与时空轨迹引导的跨视角协同多目标跟踪 | 刘洋</title>
+  <link rel="stylesheet" href="./research-assets/stg-cotrack/page.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">跳到正文</a>
+
+  <main id="content" tabindex="-1">
+    <!-- Hero / First Screen -->
+    <section class="page-width hero">
+      <div class="hero-kicker">论文项目主页 · 跨视角协同 3D 多目标跟踪</div>
+      <h1>视觉语义与时空轨迹引导的跨视角协同多目标跟踪</h1>
+      <p class="hero-en">Cross-View Cooperative Multi-Object Tracking Guided by Visual Semantics and Spatiotemporal Trajectories (STG-CoTrack)</p>
+      <div class="hero-meta">
+        <span><strong>刘洋</strong>（Yang Liu）</span>
+        <span>中国科学院空天信息创新研究院</span>
+        <span>《中国图象图形学报》投稿稿 · 2026</span>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://github.com/YonderL/STG-CoTracker" target="_blank" rel="noreferrer">GitHub 代码仓库</a>
+        <a class="btn" href="#demo">交互式遮挡演示</a>
+        <a class="btn" href="#results">双基准定量结果</a>
+        <a class="btn" href="#ablation">消融实验与诊断</a>
+        <a class="btn" href="#citation">BibTeX 引用</a>
+      </div>
+
+      <div class="kpi-grid" aria-label="核心实测指标">
+        <div class="kpi-card">
+          <span class="kpi-value">0.589</span>
+          <span class="kpi-label">Griffin-25m AMOTA ↑</span>
+          <span class="kpi-sub">AP 0.486 · 较最优对比方法 AMOTA +0.081</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-value">5.25 × 10⁴ B/s</span>
+          <span class="kpi-label">Griffin-25m 通信开销 ↓</span>
+          <span class="kpi-sub">全协同对比最低 · 带宽压缩 5.9%～93.4%</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-value">0.387</span>
+          <span class="kpi-label">V2X-Seq-SPD AMOTA ↑</span>
+          <span class="kpi-sub">真实车路 10 Hz · AP 0.376（+0.020 / +0.041）</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-value">1.44 × 10⁵ B/s</span>
+          <span class="kpi-label">V2X-Seq-SPD 通信开销 ↓</span>
+          <span class="kpi-sub">仅交换稀疏实例语义与轨迹，全协同方法最低</span>
+        </div>
+      </div>
+
+      <figure class="figure-card">
+        <div class="figure-surface">
+          <img src="./research-assets/stg-cotrack/fig1_framework.webp" alt="STG-CoTrack 跨视角协同多目标跟踪整体框架图" width="1800" height="513">
+        </div>
+        <figcaption class="figure-caption">
+          <strong>图 1 · STG-CoTrack 整体框架。</strong>在实例级协同范式下，各平台本地完成多相机 BEV 特征提取与单视角实例解码，仅通过紧凑稀疏目标实例串联<strong>时序语义链（STG-SCM）</strong>、<strong>边感知图注意力匹配（STG-GAT）</strong>与<strong>盲区补全感知聚合（STG-Aggregation）</strong>三个递进阶段。
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- 1. Motivation -->
+    <section id="motivation" class="page-width chapter">
+      <div class="chapter-head">
+        <span class="chapter-tag">01 · Motivation</span>
+        <h2>异构跨视角协同跟踪面临三个相互耦合的瓶颈</h2>
+        <p class="chapter-claim">
+          车载单视角受限于视野盲区与动态遮挡，而引入路侧或无人机等高位辅助视角后，跨平台的外观差异、成像尺度落差与局部可见区域不一致会同时冲击特征稳定性、实例关联与盲区利用。
+        </p>
+      </div>
+      <div class="card-grid-3">
+        <article class="info-card">
+          <span class="step-num">挑战 01 → STG-SCM</span>
+          <h3>单帧实例表征易受遮挡扰动</h3>
+          <p>拥堵路口中目标频繁被部分遮挡，单帧目标查询缺乏显式历史三维运动先验，外观抖动极易引起语义漂移与航向角扭转。</p>
+        </article>
+        <article class="info-card">
+          <span class="step-num">挑战 02 → STG-GAT</span>
+          <h3>异构视角跨端关联易产生歧义</h3>
+          <p>不同观测高度与视角下同一目标外观差异大，仅凭表观相似度或欧氏中心距离难以在密集车流中稳定区分邻近目标。</p>
+        </article>
+        <article class="info-card">
+          <span class="step-num">挑战 03 → STG-Aggregation</span>
+          <h3>主视角盲区观测利用不充分</h3>
+          <p>仅对已匹配目标对执行特征融合会丢弃仅辅助视角可见的未匹配实例，无法真正补全地面主端被完全遮挡的盲区目标。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. Method -->
+    <section id="method" class="page-width chapter">
+      <div class="chapter-head">
+        <span class="chapter-tag">02 · Method</span>
+        <h2>三阶段递进协同：先稳健单端、再精准关联、后互补聚合</h2>
+        <p class="chapter-claim">
+          STG-CoTrack 采用两阶段渐进训练策略：第一阶段独立优化各端单视角跟踪与 STG-SCM，第二阶段冻结图像主干并端到端联合优化 STG-GAT 与 STG-Aggregation。
+        </p>
+      </div>
+
+      <div class="method-stack">
+        <article class="method-block">
+          <h3>阶段一 · 时空轨迹引导的目标语义链（STG-SCM） <span class="code-ref">trajectory_graph_reason_v2.py</span></h3>
+          <p>
+            在滑动时间窗口内将同一跟踪目标的当前与历史语义组织为有序序列；在多帧时序自注意力之前，轨迹位置编码器联合编码归一化时间索引、原始历史三维中心、相对当前帧位移以及辅助轨迹头回归的修正历史中心，利用平滑三维运动先验抑制局部遮挡和定位抖动带来的语义漂移。
+          </p>
+          <div class="figure-surface">
+            <img src="./research-assets/stg-cotrack/fig2_stg_scm.webp" alt="STG-SCM 时空轨迹引导的目标语义链模块结构" width="1600" height="382" loading="lazy">
+          </div>
+        </article>
+
+        <article class="method-block">
+          <h3>阶段二 · 基于图注意力的跨视角实例匹配（STG-GAT） <span class="code-ref">stg_coop_v4.py</span></h3>
+          <p>
+            将同步跨视角实例关联建模为边感知二分图推理：先经位姿条件隐式变换将辅助端语义校准至主端特征空间，拼接更新后的语义链特征与平均池化历史运动描述符作为节点嵌入，再将统一坐标系下的三维中心距离与航向角差编码为几何边偏置注入注意力，由亲和度矩阵经匈牙利算法与置信度阈值求解高可靠一对一配对。
+          </p>
+          <div class="figure-surface">
+            <img src="./research-assets/stg-cotrack/fig3_stg_gat.webp" alt="STG-GAT 基于图注意力的跨视角实例匹配模块结构" width="1600" height="433" loading="lazy">
+          </div>
+        </article>
+
+        <article class="method-block">
+          <h3>阶段三 · 感知聚合与盲区实例保留（STG-Aggregation） <span class="code-ref">stg_coop_v4.py · st_agtrack_v11.py</span></h3>
+          <p>
+            对成功配对的跨视角实例，通过轻量级残差交叉注意力与前馈网络将辅助视角互补特征注入主端表示；对未匹配的主端实例及经坐标变换的高置信未匹配辅助端实例一并显式保留送入跟踪输出头，在增强重叠区域定位精度的同时直接补全主端视野盲区。针对单前视窄视场车路场景，在线推理支持仅传播车端查询并实时刷新未匹配路端实例（<code>veh_only_prop=True</code>），杜绝盲区幽灵重复框。
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. Interactive Occlusion Tracking Demo -->
+    <section id="demo" class="page-width chapter">
+      <div class="chapter-head">
+        <span class="chapter-tag">03 · Interactive Visual Evidence</span>
+        <h2>严重遮挡场景下的同步多视角跟踪对比</h2>
+        <p class="chapter-claim">
+          在 Griffin-25m 验证集两类真实遮挡序列中，切换场景或逐帧点击时间步 <code>t₁–t₅</code>，可直观观察地面主视角完全受阻时 STG-CoTrack 如何保持三维定位与轨迹连续性。
+        </p>
+      </div>
+
+      <div id="comp-viewer" class="viewer-shell">
+        <div class="viewer-toolbar">
+          <div class="tab-group" role="tablist" aria-label="对比场景选择">
+            <button type="button" class="tab-btn" role="tab" data-scene="a" aria-selected="true">场景 (a) 动态前景车辆遮挡</button>
+            <button type="button" class="tab-btn" role="tab" data-scene="b" aria-selected="false">场景 (b) 静态杆体遮挡与重现</button>
+          </div>
+          <div class="playback-controls">
+            <button type="button" class="play-btn" aria-pressed="false">▶ 自动播放</button>
+            <div class="step-pills" role="group" aria-label="时间步选择">
+              <button type="button" class="step-pill" data-step="0" aria-pressed="true">t₁</button>
+              <button type="button" class="step-pill" data-step="1" aria-pressed="false">t₂</button>
+              <button type="button" class="step-pill" data-step="2" aria-pressed="false">t₃</button>
+              <button type="button" class="step-pill" data-step="3" aria-pressed="false">t₄</button>
+              <button type="button" class="step-pill" data-step="4" aria-pressed="false">t₅</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="viewer-legend" aria-label="框线图例">
+          <span class="legend-item"><span class="swatch swatch-gt"></span>真实三维框（GT）</span>
+          <span class="legend-item"><span class="swatch swatch-base"></span>代表性实例级协同基线预测</span>
+          <span class="legend-item"><span class="swatch swatch-ours"></span>STG-CoTrack（本文）预测</span>
+        </div>
+
+        <div class="frame-grid-4">
+          <div class="frame-tile">
+            <img data-row="ground" src="./research-assets/stg-cotrack/frames/comp_a_ground_0.webp" alt="地面车端观测视角">
+            <div class="tile-bar">
+              <span class="tile-title">地面视角（主端观测）</span>
+              <span class="tile-badge">主视角输入</span>
+            </div>
+          </div>
+          <div class="frame-tile">
+            <img data-row="aerial" src="./research-assets/stg-cotrack/frames/comp_a_aerial_0.webp" alt="空中辅助视角与真实三维框">
+            <div class="tile-bar">
+              <span class="tile-title">空中视角（真值参考）</span>
+              <span class="tile-badge">GT 标注</span>
+            </div>
+          </div>
+          <div class="frame-tile">
+            <img data-row="baseline" src="./research-assets/stg-cotrack/frames/comp_a_baseline_0.webp" alt="代表性实例级协同基线预测">
+            <div class="tile-bar">
+              <span class="tile-title">代表性实例级协同基线</span>
+              <span class="tile-badge" data-badge="baseline">检出</span>
+            </div>
+          </div>
+          <div class="frame-tile is-ours">
+            <img data-row="ours" src="./research-assets/stg-cotrack/frames/comp_a_ours_0.webp" alt="STG-CoTrack 预测结果">
+            <div class="tile-bar">
+              <span class="tile-title">STG-CoTrack（本文）</span>
+              <span class="tile-badge" data-badge="ours">稳定跟踪</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="viewer-note" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 4. Quantitative Results -->
+    <section id="results" class="page-width chapter">
+      <div class="chapter-head">
+        <span class="chapter-tag">04 · Quantitative Benchmark</span>
+        <h2>双基准全面占优：更高跟踪精度，更低通信带宽</h2>
+        <p class="chapter-claim">
+          在统一 ResNet-50 主干下，STG-CoTrack 在仿真空地协同（Griffin-25m）与真实车路协同（V2X-Seq-SPD，10 Hz）两个跨视角基准上同时取得最优 AP、最优 AMOTA 与最低通信开销（BPS）。
+        </p>
+      </div>
+
+      <div class="results-layout">
+        <div class="table-card">
+          <h3>表 1 · Griffin-25m 与 V2X-Seq-SPD 验证集性能对比</h3>
+          <p class="table-sub">核心目标为车辆类别；粗体表示各列在协同方法中的最优结果，“↑”表示越高越好，“↓”表示越低越好。</p>
+          <div class="table-scroll" role="group" tabindex="0" aria-label="双基准定量对比表">
+            <table>
+              <thead>
+                <tr>
+                  <th rowspan="2" scope="col">方法</th>
+                  <th colspan="3" scope="colgroup">Griffin-25m（空地协同）</th>
+                  <th colspan="3" scope="colgroup">V2X-Seq-SPD（真实车路协同）</th>
+                </tr>
+                <tr>
+                  <th scope="col">AP ↑</th>
+                  <th scope="col">AMOTA ↑</th>
+                  <th scope="col">BPS / (B/s) ↓</th>
+                  <th scope="col">AP ↑</th>
+                  <th scope="col">AMOTA ↑</th>
+                  <th scope="col">BPS / (B/s) ↓</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">无融合</th>
+                  <td>0.375</td>
+                  <td>0.365</td>
+                  <td>0</td>
+                  <td>0.110</td>
+                  <td>0.087</td>
+                  <td>0</td>
+                </tr>
+                <tr>
+                  <th scope="row">V2X-ViT</th>
+                  <td>0.465</td>
+                  <td>0.508</td>
+                  <td>8.00 × 10⁵</td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <th scope="row">Where2comm</th>
+                  <td>0.396</td>
+                  <td>0.406</td>
+                  <td>3.30 × 10⁵</td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <th scope="row">UniV2X</th>
+                  <td>0.419</td>
+                  <td>0.456</td>
+                  <td>5.58 × 10⁴</td>
+                  <td>0.310</td>
+                  <td>0.266</td>
+                  <td>1.57 × 10⁵</td>
+                </tr>
+                <tr>
+                  <th scope="row">CoopTrack</th>
+                  <td>0.479</td>
+                  <td>0.488</td>
+                  <td>1.17 × 10⁵</td>
+                  <td>0.356</td>
+                  <td>0.346</td>
+                  <td>2.85 × 10⁵</td>
+                </tr>
+                <tr class="row-ours">
+                  <th scope="row">STG-CoTrack（本文）</th>
+                  <td class="best-val">0.486</td>
+                  <td class="best-val">0.589</td>
+                  <td class="best-val">5.25 × 10⁴</td>
+                  <td class="best-val">0.376</td>
+                  <td class="best-val">0.387</td>
+                  <td class="best-val">1.44 × 10⁵</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="table-card">
+          <h3>跟踪准确度与通信开销权衡（Griffin-25m）</h3>
+          <div class="pareto-split">
+            <div class="figure-surface">
+              <img src="./research-assets/stg-cotrack/fig4_pareto_bps.webp" alt="不同协同方法在 Griffin-25m 上的通信开销与 AMOTA 对比图" width="1400" height="662" loading="lazy">
+            </div>
+            <ul class="pareto-points">
+              <li><strong>帕累托前沿显著突破：</strong>横轴为对数逆序通信开销（越靠右带宽越低），纵轴为 AMOTA（越高越优），STG-CoTrack 位于全部中间融合方法的最右上方支配区域。</li>
+              <li><strong>相比特征图协同方法：</strong>避免传输随 BEV 分辨率二次增长的稠密特征图，较 V2X-ViT 将通信开销压缩 <strong>93.4%</strong> 的同时将 AMOTA 提升 <strong>0.081</strong>。</li>
+              <li><strong>跨场景泛化稳健：</strong>迁移至真实单前视车路协同数据 V2X-Seq-SPD 后，无需改动核心架构即实现 AP 与 AMOTA 全面超越且带宽保持最低。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Ablation & Interactive Module Diagnosis -->
+    <section id="ablation" class="page-width chapter">
+      <div class="chapter-head">
+        <span class="chapter-tag">05 · Ablation &amp; Module Diagnosis</span>
+        <h2>三个核心模块各自不可或缺，并形成递进协同增益</h2>
+        <p class="chapter-claim">
+          单独移除 STG-SCM、STG-GAT 或 STG-Aggregation 分别导致 AMOTA 下降 0.073、0.042 与 0.090；下方的逐帧消融对比直观展示了缺失不同模块引发的漏检、航向扭转与位置漂移。
+        </p>
+      </div>
+
+      <div class="results-layout">
+        <div class="table-card">
+          <h3>表 2 · Griffin-25m 模块消融实验</h3>
+          <p class="table-sub">SCM、GAT、AGG 分别表示 STG-SCM、STG-GAT 与 STG-Aggregation；“✓”表示启用，“×”表示移除或替换。</p>
+          <div class="table-scroll" role="group" tabindex="0" aria-label="模块消融实验表">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">配置说明</th>
+                  <th scope="col">SCM</th>
+                  <th scope="col">GAT</th>
+                  <th scope="col">AGG</th>
+                  <th scope="col">AP ↑</th>
+                  <th scope="col">AMOTA ↑</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">基础距离匹配基线</th>
+                  <td class="check-no">×</td>
+                  <td class="check-no">×</td>
+                  <td class="check-no">×</td>
+                  <td>0.379</td>
+                  <td>0.370</td>
+                </tr>
+                <tr>
+                  <th scope="row">+ STG-SCM</th>
+                  <td class="check-yes">✓</td>
+                  <td class="check-no">×</td>
+                  <td class="check-no">×</td>
+                  <td>0.394</td>
+                  <td>0.394</td>
+                </tr>
+                <tr>
+                  <th scope="row">M1（MLP 融合，无交叉注意力与盲区保留）</th>
+                  <td class="check-yes">✓</td>
+                  <td class="check-yes">✓</td>
+                  <td class="check-no">×</td>
+                  <td>0.426</td>
+                  <td>0.499</td>
+                </tr>
+                <tr>
+                  <th scope="row">M3（欧氏距离匹配，无图注意力关联）</th>
+                  <td class="check-yes">✓</td>
+                  <td class="check-no">×</td>
+                  <td class="check-yes">✓</td>
+                  <td>0.427</td>
+                  <td>0.547</td>
+                </tr>
+                <tr>
+                  <th scope="row">M2（无目标语义链）</th>
+                  <td class="check-no">×</td>
+                  <td class="check-yes">✓</td>
+                  <td class="check-yes">✓</td>
+                  <td>0.411</td>
+                  <td>0.516</td>
+                </tr>
+                <tr class="row-ours">
+                  <th scope="row">完整模型（STG-CoTrack）</th>
+                  <td class="check-yes">✓</td>
+                  <td class="check-yes">✓</td>
+                  <td class="check-yes">✓</td>
+                  <td class="best-val">0.486</td>
+                  <td class="best-val">0.589</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="abl-viewer" class="viewer-shell">
+          <div class="viewer-toolbar">
+            <div class="tab-group" role="tablist" aria-label="消融场景选择">
+              <button type="button" class="tab-btn" role="tab" data-scene="a" aria-selected="true">场景 (a) 持续地面盲区</button>
+              <button type="button" class="tab-btn" role="tab" data-scene="b" aria-selected="false">场景 (b) 车端遮挡至显露过渡</button>
+            </div>
+            <div class="playback-controls">
+              <button type="button" class="play-btn" aria-pressed="false">▶ 自动播放</button>
+              <div class="step-pills" role="group" aria-label="时间步选择">
+                <button type="button" class="step-pill" data-step="0" aria-pressed="true">t₁</button>
+                <button type="button" class="step-pill" data-step="1" aria-pressed="false">t₂</button>
+                <button type="button" class="step-pill" data-step="2" aria-pressed="false">t₃</button>
+                <button type="button" class="step-pill" data-step="3" aria-pressed="false">t₄</button>
+                <button type="button" class="step-pill" data-step="4" aria-pressed="false">t₅</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="viewer-legend" aria-label="消融框线图例">
+            <span class="legend-item"><span class="swatch swatch-gt"></span>真实三维框（GT）</span>
+            <span class="legend-item"><span class="swatch swatch-ours"></span>各模型三维预测框</span>
+          </div>
+
+          <div class="frame-grid-5">
+            <div class="frame-tile">
+              <img data-row="ground" src="./research-assets/stg-cotrack/frames/abl_a_ground_0.webp" alt="地面主视角输入">
+              <div class="tile-bar">
+                <span class="tile-title">地面视角</span>
+                <span class="tile-badge">主端观测</span>
+              </div>
+            </div>
+            <div class="frame-tile is-ours">
+              <img data-row="full" src="./research-assets/stg-cotrack/frames/abl_a_full_0.webp" alt="完整模型 STG-CoTrack 预测">
+              <div class="tile-bar">
+                <span class="tile-title">完整模型</span>
+                <span class="tile-badge" data-badge="full">精准贴合</span>
+              </div>
+            </div>
+            <div class="frame-tile">
+              <img data-row="m1" src="./research-assets/stg-cotrack/frames/abl_a_m1_0.webp" alt="消融模型 M1 MLP 融合">
+              <div class="tile-bar">
+                <span class="tile-title">M1 · MLP 融合</span>
+                <span class="tile-badge" data-badge="m1">检出</span>
+              </div>
+            </div>
+            <div class="frame-tile">
+              <img data-row="m2" src="./research-assets/stg-cotrack/frames/abl_a_m2_0.webp" alt="消融模型 M2 无语义链">
+              <div class="tile-bar">
+                <span class="tile-title">M2 · 无语义链</span>
+                <span class="tile-badge" data-badge="m2">检出</span>
+              </div>
+            </div>
+            <div class="frame-tile">
+              <img data-row="m3" src="./research-assets/stg-cotrack/frames/abl_a_m3_0.webp" alt="消融模型 M3 距离匹配">
+              <div class="tile-bar">
+                <span class="tile-title">M3 · 距离匹配</span>
+                <span class="tile-badge" data-badge="m3">漏检</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="viewer-note" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Citation -->
+    <section id="citation" class="page-width chapter">
+      <div class="chapter-head">
+        <span class="chapter-tag">06 · Citation</span>
+        <h2>引用格式与开源代码</h2>
+        <p class="chapter-claim">
+          完整训练代码、Griffin-25m 与 V2X-Seq-SPD 标准化配置及通信带宽测算脚本已整理并托管至 GitHub 仓库。
+        </p>
+      </div>
+      <div class="bibtex-card">
+        <div class="bibtex-head">
+          <span>BibTeX</span>
+          <button type="button" id="copy-bibtex-btn" class="btn">复制 BibTeX</button>
+        </div>
+        <pre id="bibtex-content" class="bibtex-pre">@article{liu2026stgcotrack,
+  title   = {视觉语义与时空轨迹引导的跨视角协同多目标跟踪 (Cross-view cooperative multi-object tracking guided by visual semantics and spatiotemporal trajectories)},
+  author  = {Liu, Yang},
+  journal = {Journal of Image and Graphics (中国图象图形学报)},
+  year    = {2026}
+}</pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="page-width footer-row">
+      <span>© 2026 刘洋 · 中国科学院空天信息创新研究院</span>
+      <span><a href="./">返回刘洋个人主页</a> · <a href="https://github.com/YonderL/STG-CoTracker" target="_blank" rel="noreferrer">STG-CoTracker Code</a></span>
+    </div>
+  </footer>
+
+  <script src="./research-assets/stg-cotrack/app.js"></script>
+</body>
+</html>

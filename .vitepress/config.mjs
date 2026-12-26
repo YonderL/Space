@@ -23,7 +23,8 @@ export default defineConfig({
         { text: 'C++', link: '/blogs/C++/Eigen3库' },
       ]},
       { text: '具身 RSI', link: '/embodied-rsi.html', target: '_self' },
-      { text: '研究日报', link: '/research-daily.html', target: '_self' }
+      { text: '研究日报', link: '/research-daily.html', target: '_self' },
+      { text: 'STG-CoTrack', link: '/stg-cotrack.html', target: '_self' }
     ],
 
     // sidebar: [
